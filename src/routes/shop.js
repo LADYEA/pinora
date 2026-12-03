@@ -375,7 +375,30 @@ router.get('/saglik', async (req, res) => {
 });
 
 router.get('/robots.txt', (req, res) => {
-  res.type('text/plain').send('User-agent: *\nDisallow: /yonetim\nDisallow: /odeme\nDisallow: /siparis\nDisallow: /hesabim\n');
+  res
+    .type('text/plain')
+    .send(
+      'User-agent: *\nDisallow: /yonetim\nDisallow: /odeme\nDisallow: /siparis\nDisallow: /hesabim\n' +
+        `Sitemap: ${res.locals.origin}/sitemap.xml\n`
+    );
+});
+
+// Arama motorları için site haritası: vitrin sayfaları, aktif kategoriler ve aktif ürünler
+router.get('/sitemap.xml', async (req, res) => {
+  const origin = res.locals.origin;
+  const esc = (s) => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;');
+  const urls = ['/', '/urunler', '/sss', '/iletisim'].map((p) => ({ loc: p }));
+  const cats = await db.all('SELECT slug FROM categories WHERE is_active = 1 ORDER BY sort_order, id');
+  cats.forEach((c) => urls.push({ loc: `/kategori/${c.slug}` }));
+  const prods = await db.all(
+    `SELECT p.slug, p.updated_at FROM products p JOIN categories c ON c.id = p.category_id
+     WHERE p.is_active = 1 AND c.is_active = 1 ORDER BY p.id`
+  );
+  prods.forEach((p) => urls.push({ loc: `/urun/${p.slug}`, mod: String(p.updated_at || '').slice(0, 10) }));
+  const body = urls
+    .map((u) => `  <url><loc>${esc(origin + u.loc)}</loc>${u.mod ? `<lastmod>${esc(u.mod)}</lastmod>` : ''}</url>`)
+    .join('\n');
+  res.type('application/xml').send(`<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${body}\n</urlset>\n`);
 });
 
 module.exports = router;

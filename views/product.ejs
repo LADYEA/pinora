@@ -1,5 +1,25 @@
 <%- include('partials/header') %>
 <% const disc = discountPct(product); const attrs = parseAttrs(product.attrs); %>
+<%
+  const img = product.image_url || product.logo || '';
+  const ld = {
+    '@context': 'https://schema.org',
+    '@type': 'Product',
+    name: product.name,
+    description: product.short_desc,
+    sku: product.slug,
+    category: product.category_name,
+    offers: {
+      '@type': 'Offer',
+      url: origin + '/urun/' + product.slug,
+      priceCurrency: 'TRY',
+      price: (product.price_cents / 100).toFixed(2),
+      availability: product.stock > 0 ? 'https://schema.org/InStock' : 'https://schema.org/OutOfStock',
+    },
+  };
+  if (img) ld.image = /^https?:/.test(img) ? img : origin + img;
+%>
+<script type="application/ld+json"><%- JSON.stringify(ld).replace(/</g, '\\u003c') %></script>
 
 <div class="wrap page-head">
   <nav class="crumbs" aria-label="Sayfa yolu">

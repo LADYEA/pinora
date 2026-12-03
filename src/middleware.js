@@ -76,6 +76,8 @@ async function attachLocals(req, res, next) {
   res.locals.cartCount = Object.values(cart).reduce((a, b) => a + (Number(b) || 0), 0);
   res.locals.user = req.user;
   res.locals.site = { name: config.siteName, url: config.siteUrl };
+  // Arama motorları için tam adres (SITE_URL yoksa isteğin kendi adresi; proxy arkasında https doğru gelir)
+  res.locals.origin = config.siteUrl || `${req.protocol}://${req.get('host')}`;
   res.locals.path = req.path;
   res.locals.errors = {};
   res.locals.old = {};

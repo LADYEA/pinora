@@ -19,6 +19,7 @@ Valorant Points, PUBG Mobile UC, Roblox Robux, Hay Day elmas, Steam cüzdan kodu
 - Sipariş takibi (sipariş no + e-posta), üyelik, hesabım (siparişler, profil, şifre)
 - İletişim / destek formu, SSS, KVKK ve mesafeli satış metinleri
 - Responsive tasarım (mobil → masaüstü), **açık / koyu tema** (tercih hatırlanır), erişilebilirlik (klavye odağı, etiketler, `prefers-reduced-motion`)
+- SEO: sayfa başlığı/açıklaması, canonical, Open Graph, `sitemap.xml`, `robots.txt`, ürün sayfalarında yapılandırılmış veri (JSON-LD)
 
 **Yönetim paneli** (`/yonetim`, yalnızca yönetici)
 - Panel özeti: ciro, bugünkü ciro, bekleyen sipariş, son 14 gün grafiği, stoğu azalan ürünler

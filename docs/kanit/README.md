@@ -1,8 +1,12 @@
 # Kanıt klasörü
 
-Buraya **gerçek müşteriyle yaptığın görüşmenin kanıtlarını** koy (ekran görüntüsü, yazışma, onay metni, görüşme notları).
-Neyin kanıt sayılacağı ve kişisel veri uyarıları için `docs/MUSTERI_GORUSME_REHBERI.md` dosyasına bak.
+Gerçek müşteriyle yapılan e-posta yazışmasının ekran görüntüleri bu klasörde tutulur (teslim paketinde bulunur).
+Müşterinin iletişim bilgisi içerdikleri için **herkese açık GitHub deposuna konmaz** (`.gitignore` bu klasördeki görselleri dışarıda bırakır).
 
-Bu klasördeki dosyalar şu an **boş**; kanıt uydurulmaz. Dosyaları ekledikten sonra `docs/BRIEF.md` içindeki "Kanıt dosyaları" satırını güncelle.
+| Dosya | İçerik |
+| --- | --- |
+| `01-musteri-eposta-01-53.png` | Müşterinin ihtiyaç ve tasarım beklentilerini yazdığı e-posta (görüntüde saat 01:53) |
+| `02-musteri-tesekkur-eposta.png` | Siteyi inceledikten sonra müşterinin geri bildirimi / teşekkür e-postası |
+| `03-musteri-brief-eposta-02-28.png` | Müşterinin Pinora için yazılı brief e-postası (görüntüde saat 02:28) |
 
-Not: Ekran görüntülerinde başkalarının kişisel verileri görünüyorsa bulanıklaştır. Repo herkese açık olacaksa kanıt dosyalarını GitHub'a koymamayı düşün (`.gitignore`'a `docs/kanit/*` ekleyebilirsin) ve teslimde ayrıca sun.
+Brief'e aktarımı: `docs/BRIEF.md`. Ekran görüntülerinde üçüncü kişilerin kişisel verisi bulunmamaktadır.

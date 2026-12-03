@@ -4,8 +4,15 @@
 <%- include('head') %>
   <title><%= title ? title + ' · ' : '' %><%= site.name %></title>
   <meta name="description" content="<%= metaDesc || 'Valorant Points, PUBG Mobile UC, Roblox Robux, Hay Day elmas ve oyun hesapları. Anında teslimat, güvenli alışveriş.' %>">
+  <link rel="canonical" href="<%= origin %><%= path %>">
   <meta property="og:title" content="<%= title ? title + ' · ' : '' %><%= site.name %>">
+  <meta property="og:description" content="<%= metaDesc || 'Valorant Points, PUBG Mobile UC, Roblox Robux, Hay Day elmas ve oyun hesapları. Anında teslimat, güvenli alışveriş.' %>">
   <meta property="og:type" content="website">
+  <meta property="og:site_name" content="<%= site.name %>">
+  <meta property="og:url" content="<%= origin %><%= path %>">
+  <meta property="og:image" content="<%= origin %>/img/pinora-logo-buyuk.png">
+  <meta property="og:locale" content="tr_TR">
+  <meta name="twitter:card" content="summary">
 </head>
 <body>
 <a class="skip" href="#icerik">İçeriğe geç</a>

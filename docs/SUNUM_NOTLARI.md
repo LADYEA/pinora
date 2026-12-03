@@ -1,6 +1,18 @@
 # Sunum Notları — Teknik Kararlar, Demo Akışı, Yapay Zekâ Kullanımı
 
-## 3 dakikalık demo akışı
+## Sunum akışı (5–7 dk, yönergedeki 7 adım)
+
+| # | Adım | Ne söylenecek / gösterilecek |
+| --- | --- | --- |
+| 1 | **Müşteri** | OyunAta: kendi sitesinde e-pin satan bir işletme; yalnızca e-pin satışına özel ayrı bir platform (Pinora) istiyor. |
+| 2 | **Brief** | `docs/BRIEF.md` + `docs/kanit/` (3 e-posta): sarı-siyah ağırlıklı sade/premium görünüm, açık+koyu tema, arama/popüler/fırsat bölümleri, kolay yönetim paneli, SEO, mobil uyum. |
+| 3 | **Çözüm** | Brief tablosundaki her istek → Pinora'daki karşılığı (BRIEF bölüm 4). Müşteri geri bildirimi: tasarımı ve kullanım kolaylığını beğendi (bölüm 7). |
+| 4 | **Canlı demo** | https://pinora-9d3z.onrender.com — aşağıdaki demo akışı. Sunumdan önce siteyi bir kez açıp ısıt (ücretsiz plan uyur). |
+| 5 | **Teknik yapı** | Express + EJS, SQLite/libSQL (canlıda Turso), CRUD, form doğrulama, transaction ile stok rezervasyonu (aşağıdaki tablo). |
+| 6 | **AI kullanımı** | Aşağıdaki "Yapay zekâ kullanımı" bölümü. |
+| 7 | **Değer katma** | Müşterinin mevcut siteden ayrı, yalnızca e-pin odaklı yeni platform: anında otomatik teslim, mükerrer kod imkânsız, kolay yönetim paneli, SEO ve mobil uyum. |
+
+## Demo akışı (3 dk, 4. adımın içeriği)
 
 1. **Ana sayfa** (mobilde de göster): kategori kartları, çok satanlar, güven bandı.
 2. **Arama**: “heyday” yaz → öneri listesi Hay Day ürünlerini getirir. Katalogda fiyat aralığı + stok + sıralama filtresi.
@@ -24,7 +36,9 @@
 | Tema | CSS değişkenleri ile açık/koyu tema, tercih `localStorage`’da, ilk boyamadan önce uygulanır | Yanıp sönme olmadan gündüz/gece modu; tek CSS dosyası |
 | Ödeme | Simülasyon, kart verisi alınmaz | Kişisel/finansal veri riskinden kaçınma; sağlayıcı entegrasyonu tek fonksiyonluk iş |
 | E-posta | Nodemailer; SMTP yoksa DB'ye kayıt | Canlıda anında çalışır, SMTP eklenince gerçek gönderim |
-| Test | `node:test` uçtan uca HTTP testi (8 senaryo) | Sepet → ödeme → teslim, yetki, CRUD, panelde sipariş/mesaj/kategori işlemleri ve doğrulamalar otomatik doğrulanır |
+| Yönetici hesabı | `ADMIN_EMAIL` / `ADMIN_PASSWORD` ortam değişkenleri; kodda ve depoda sabit şifre yok, verilmezse rastgele üretilir | Yönerge: parola/gizli bilgi depoda açık durmamalı. Bu e-postaya ait yönetici yoksa açılışta oluşturulur; aynı e-postayla kayıtlı sıradan kullanıcı otomatik yükseltilmez |
+| SEO | Başlık + açıklama, canonical, Open Graph, `sitemap.xml`, `robots.txt`, ürün sayfasında JSON-LD (`Product`) | Müşteri SEO uyumu istedi; yönetim/ödeme sayfaları robots ile dışarıda |
+| Test | `node:test` uçtan uca HTTP testi (10 senaryo) | Sepet → ödeme → teslim, yetki, CRUD, panelde sipariş/mesaj/kategori işlemleri, yönetici hesabı mantığı, SEO çıktıları ve doğrulamalar otomatik doğrulanır |
 
 ## Puanlama kriterleriyle eşleşme
 
@@ -35,7 +49,7 @@
 
 ## Yapay zekâ kullanımı (dürüst açıklama)
 
-- **Araç:** Claude (Anthropic) ile eşli programlama. Mimari seçenekler tartışıldı, kod ve testler üretildi, tarayıcıda çalıştırılarak denendi; bulunan hatalar (ör. üst menü stilinin yönetim grafiğiyle çakışması, görsellerin uzaması, altbilgi etiketleri) düzeltildi. İlk sürümün neon mor/pembe gradyanlı, kodla çizilmiş görselli tasarımı “yapay zekâ işi” göründüğü için geri bildirimle **sadeleştirildi**: düz yüzeyler, tek vurgu rengi, gerçek oyun logoları, açık/koyu tema; site adı ve logo öğrencinin kendi markası (Pinora).
+- **Araç ve amaç:** Yalnızca **Claude (Anthropic, Claude Code)** kullanıldı: mimari seçeneklerin tartışılması, kod ve test yazımı, tasarım düzeltmeleri, belge taslakları (README, brief, bu notlar) ve Render/Turso yayın adımlarına yardım. Hazır tema/şablon kullanılmadı; CSS ve şablonlar bu projeye özel yazıldı. Kod ve testler tarayıcıda/terminalde çalıştırılarak denendi; bulunan hatalar (ör. üst menü stilinin yönetim grafiğiyle çakışması, görsellerin uzaması, altbilgi etiketleri) düzeltildi. İlk sürümün neon mor/pembe gradyanlı, kodla çizilmiş görselli tasarımı “yapay zekâ işi” göründüğü için geri bildirimle **sadeleştirildi**: düz yüzeyler, tek vurgu rengi, gerçek oyun logoları, açık/koyu tema; site adı ve logo öğrencinin kendi markası (Pinora).
 - **Öğrenci sorumluluğu:** brief ve müşteri kanıtı, canlı yayın hesapları, ödeme sağlayıcı sözleşmesi, hukuki metinlerin müşteriye uyarlanması ve içerik/telif sorumluluğu öğrenciye aittir.
 - **Sunumda anlatılabilecek bir kod parçası:** `src/services/shop.js → createOrder` (transaction + rezervasyon) ve `src/lib/validate.js`.
 

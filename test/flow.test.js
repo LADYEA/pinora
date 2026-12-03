@@ -460,3 +460,30 @@ test('yönetici hesabı: ADMIN_EMAIL için ek yönetici açılır, var olan hesa
     config.adminPassword = before.pw;
   }
 });
+
+test('SEO: canonical, Open Graph, sitemap.xml, robots.txt ve ürün yapılandırılmış verisi', async () => {
+  const c = client();
+  const home = await c.get('/');
+  assert.match(home.text, /<link rel="canonical" href="http:\/\/[^"]+\/">/);
+  assert.match(home.text, /property="og:description"/);
+  assert.match(home.text, /property="og:image"/);
+
+  const sm = await c.get('/sitemap.xml');
+  assert.equal(sm.status, 200);
+  assert.match(sm.text, /<urlset/);
+  assert.match(sm.text, /\/urun\/valorant-475-vp</);
+  assert.match(sm.text, /\/kategori\/valorant-points</);
+  assert.ok(!/yonetim|odeme|hesabim/.test(sm.text), 'sitemap özel sayfaları içermemeli');
+
+  const robots = await c.get('/robots.txt');
+  assert.match(robots.text, /Sitemap: http:\/\/[^\s]+\/sitemap\.xml/);
+  assert.match(robots.text, /Disallow: \/yonetim/);
+
+  const pdp = await c.get('/urun/valorant-475-vp');
+  const m = pdp.text.match(/<script type="application\/ld\+json">(.*?)<\/script>/s);
+  assert.ok(m, 'ürün sayfasında JSON-LD yok');
+  const ld = JSON.parse(m[1]);
+  assert.equal(ld['@type'], 'Product');
+  assert.equal(ld.offers.priceCurrency, 'TRY');
+  assert.match(ld.offers.price, /^\d+\.\d{2}$/);
+});
