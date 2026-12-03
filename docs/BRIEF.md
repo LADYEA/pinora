@@ -55,6 +55,6 @@ Valorant Points · PUBG Mobile UC · Roblox Robux · Hay Day (Heyday) ürünleri
 
 ## 7. Yayın ve teslim
 
-- Canlı adres: **[DOLDUR — Render adresi]**
-- GitHub deposu: **[DOLDUR]**
+- Canlı adres: <https://pinora-9d3z.onrender.com> (Render ücretsiz plan + Turso veritabanı; hareketsizlikte uyur, ilk açılış yavaş olabilir)
+- GitHub deposu: <https://github.com/LADYEA/pinora>
 - Yönetici girişi müşteriye ayrıca ve güvenli kanaldan iletilir (şifre bu belgede **yer almaz**).

@@ -2,6 +2,10 @@
 
 Valorant Points, PUBG Mobile UC, Roblox Robux, Hay Day elmas, Steam cüzdan kodu ve PUBG Mobile hesap ilanları satan, **Node.js + Express + SQLite/libSQL** tabanlı dinamik web uygulaması. Ödeme onaylandığı anda kodlar otomatik teslim edilir.
 
+**Canlı site:** <https://pinora-9d3z.onrender.com> · **Kaynak kod:** <https://github.com/LADYEA/pinora>
+
+> Canlı site Render'ın ücretsiz planında çalışır: 15 dakika kullanılmazsa uyur, ilk açılış 30-50 saniye sürebilir. Veriler Turso'da tutulduğu için uyku/yeniden başlatmada kaybolmaz. Yönetim paneli `/yonetim` adresindedir; yönetici şifresi bu depoda yer almaz.
+
 > Demo ödeme: Gerçek ödeme sağlayıcısı bağlı değildir; ödeme adımı simüle edilir ve kart bilgisi **istenmez**. Ödeme sağlayıcısı (iyzico/PayTR vb.) `src/services/shop.js` içindeki `payOrder` çağrısının yerine bağlanabilir.
 
 ## Özellikler
