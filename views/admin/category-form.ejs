@@ -1,0 +1,85 @@
+<%- include('../partials/admin-header') %>
+<% const editing = Boolean(category); %>
+
+<form class="card form wide" action="<%= editing ? '/yonetim/kategoriler/' + category.id : '/yonetim/kategoriler' %>" method="post" novalidate>
+  <input type="hidden" name="_csrf" value="<%= csrf %>">
+
+  <div class="two">
+    <label class="field <%= errors.name ? 'has-error' : '' %>">
+      <span>Kategori adı</span>
+      <input type="text" name="name" value="<%= old.name || '' %>" required minlength="2" maxlength="60">
+      <%- include('../partials/err', { name: 'name' }) %>
+    </label>
+    <label class="field <%= errors.slug ? 'has-error' : '' %>">
+      <span>Adres (slug) <small class="hint inline">(boşsa addan üretilir)</small></span>
+      <input type="text" name="slug" value="<%= old.slug || '' %>" maxlength="80">
+      <%- include('../partials/err', { name: 'slug' }) %>
+    </label>
+  </div>
+
+  <label class="field <%= errors.tagline ? 'has-error' : '' %>">
+    <span>Slogan</span>
+    <input type="text" name="tagline" value="<%= old.tagline || '' %>" maxlength="120">
+    <%- include('../partials/err', { name: 'tagline' }) %>
+  </label>
+
+  <label class="field <%= errors.keywords ? 'has-error' : '' %>">
+    <span>Arama anahtar kelimeleri <small class="hint inline">(ör. “heyday hay day elmas”)</small></span>
+    <input type="text" name="keywords" value="<%= old.keywords || '' %>" maxlength="200">
+    <%- include('../partials/err', { name: 'keywords' }) %>
+  </label>
+
+  <label class="field <%= errors.howto ? 'has-error' : '' %>">
+    <span>Nasıl kullanılır? <small class="hint inline">(her satır bir adım)</small></span>
+    <textarea name="howto" rows="4" maxlength="800"><%= old.howto || '' %></textarea>
+    <%- include('../partials/err', { name: 'howto' }) %>
+  </label>
+
+  <div class="two">
+    <label class="field <%= errors.logo ? 'has-error' : '' %>">
+      <span>Logo adresi <small class="hint inline">(<code>/img/brands/…</code> ya da https://…)</small></span>
+      <input type="text" name="logo" value="<%= old.logo || '' %>" maxlength="500" placeholder="/img/brands/valorant.png" inputmode="url">
+      <%- include('../partials/err', { name: 'logo' }) %>
+    </label>
+    <label class="field <%= errors.kind ? 'has-error' : '' %>">
+      <span>Ürün türü</span>
+      <select name="kind">
+        <option value="pin" <%= old.kind === 'pin' ? 'selected' : '' %>>E-pin / kod</option>
+        <option value="account" <%= old.kind === 'account' ? 'selected' : '' %>>Hesap ilanı</option>
+      </select>
+      <%- include('../partials/err', { name: 'kind' }) %>
+    </label>
+  </div>
+
+  <div class="three">
+    <label class="field <%= errors.tile_bg ? 'has-error' : '' %>">
+      <span>Kutu rengi <small class="hint inline">(logonun arkası)</small></span>
+      <input type="color" name="tile_bg" value="<%= old.tile_bg || '#1b1c20' %>">
+      <%- include('../partials/err', { name: 'tile_bg' }) %>
+    </label>
+    <label class="field <%= errors.tile_fg ? 'has-error' : '' %>">
+      <span>Yazı rengi <small class="hint inline">(miktar yazısı)</small></span>
+      <input type="color" name="tile_fg" value="<%= old.tile_fg || '#ffffff' %>">
+      <%- include('../partials/err', { name: 'tile_fg' }) %>
+    </label>
+    <label class="field <%= errors.sort_order ? 'has-error' : '' %>">
+      <span>Sıra</span>
+      <input type="text" inputmode="numeric" name="sort_order" value="<%= old.sort_order ?? '0' %>">
+      <%- include('../partials/err', { name: 'sort_order' }) %>
+    </label>
+  </div>
+
+  <div class="tile-preview">
+    <span class="muted small">Önizleme</span>
+    <%- include('../partials/tile', { p: { logo: old.logo || '', tile_bg: old.tile_bg || '#1b1c20', tile_fg: old.tile_fg || '#ffffff', amount_label: 'Örnek 100' }, size: 'wide' }) %>
+  </div>
+
+  <label class="check"><input type="checkbox" name="is_active" <%= old.is_active ? 'checked' : '' %>> <span>Sitede göster (aktif)</span></label>
+
+  <div class="form-actions">
+    <button class="btn btn-primary" type="submit"><%= editing ? 'Değişiklikleri kaydet' : 'Kategoriyi ekle' %></button>
+    <a class="btn btn-ghost" href="/yonetim/kategoriler">Vazgeç</a>
+  </div>
+</form>
+
+<%- include('../partials/admin-footer') %>

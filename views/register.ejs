@@ -1,0 +1,36 @@
+<%- include('partials/header') %>
+
+<div class="wrap narrow">
+  <div class="card form">
+    <h1 class="h2">Üye ol</h1>
+    <p class="muted">Üyelikle siparişlerin hesabında saklanır, tekrar alışveriş hızlanır.</p>
+    <form action="/kayit" method="post" novalidate>
+      <input type="hidden" name="_csrf" value="<%= csrf %>">
+      <label class="field <%= errors.name ? 'has-error' : '' %>">
+        <span>Ad soyad</span>
+        <input type="text" name="name" value="<%= old.name || '' %>" autocomplete="name" required minlength="3" maxlength="80">
+        <%- include('partials/err', { name: 'name' }) %>
+      </label>
+      <label class="field <%= errors.email ? 'has-error' : '' %>">
+        <span>E-posta</span>
+        <input type="email" name="email" value="<%= old.email || '' %>" autocomplete="email" required maxlength="120">
+        <%- include('partials/err', { name: 'email' }) %>
+      </label>
+      <label class="field <%= errors.password ? 'has-error' : '' %>">
+        <span>Şifre</span>
+        <input type="password" name="password" autocomplete="new-password" required minlength="8" maxlength="72">
+        <small class="hint">En az 8 karakter, en az bir harf ve bir rakam.</small>
+        <%- include('partials/err', { name: 'password' }) %>
+      </label>
+      <label class="field <%= errors.password2 ? 'has-error' : '' %>">
+        <span>Şifre (tekrar)</span>
+        <input type="password" name="password2" autocomplete="new-password" required>
+        <%- include('partials/err', { name: 'password2' }) %>
+      </label>
+      <button class="btn btn-primary btn-block btn-lg" type="submit">Hesap oluştur</button>
+    </form>
+    <p class="center muted">Zaten üye misin? <a href="/giris">Giriş yap</a></p>
+  </div>
+</div>
+
+<%- include('partials/footer') %>

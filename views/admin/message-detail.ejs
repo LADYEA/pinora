@@ -1,0 +1,25 @@
+<%- include('../partials/admin-header') %>
+<% const st = MESSAGE_STATUS[message.status] || { label: message.status, tone: 'muted' }; %>
+
+<div class="toolbar">
+  <a class="link-arrow back" href="/yonetim/mesajlar">← Mesajlara dön</a>
+  <span class="status status-<%= st.tone %> big"><%= st.label %></span>
+</div>
+
+<div class="card">
+  <h2 class="h2"><%= message.subject %></h2>
+  <p class="muted small"><%= message.name %> · <a href="mailto:<%= message.email %>"><%= message.email %></a> · <%= date(message.created_at) %>
+    <% if (message.order_no) { %> · Sipariş <a class="mono" href="/yonetim/siparisler/<%= message.order_no %>"><%= message.order_no %></a><% } %></p>
+  <p class="prose pre"><%= message.body %></p>
+
+  <div class="form-actions">
+    <a class="btn btn-primary" href="mailto:<%= message.email %>?subject=<%= encodeURIComponent('Re: ' + message.subject) %>"><%- icon('mail', 18) %> E-posta ile yanıtla</a>
+    <% if (message.status !== 'closed') { %>
+      <form action="/yonetim/mesajlar/<%= message.id %>/durum" method="post"><input type="hidden" name="_csrf" value="<%= csrf %>"><input type="hidden" name="status" value="closed"><button class="btn btn-ghost" type="submit"><%- icon('check', 18) %> Çözüldü olarak işaretle</button></form>
+    <% } else { %>
+      <form action="/yonetim/mesajlar/<%= message.id %>/durum" method="post"><input type="hidden" name="_csrf" value="<%= csrf %>"><input type="hidden" name="status" value="read"><button class="btn btn-ghost" type="submit">Yeniden aç</button></form>
+    <% } %>
+  </div>
+</div>
+
+<%- include('../partials/admin-footer') %>

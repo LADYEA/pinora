@@ -1,0 +1,55 @@
+<%- include('../partials/admin-header') %>
+
+<div class="toolbar">
+  <div>
+    <a class="link-arrow back" href="/yonetim/urunler">← Ürünlere dön</a>
+    <p class="muted small"><%= product.category_name %> · <a href="/yonetim/urunler/<%= product.id %>/duzenle">ürünü düzenle</a></p>
+  </div>
+  <div class="status-tabs">
+    <a href="?" class="<%= !status ? 'on' : '' %>">Tümü</a>
+    <a href="?durum=available" class="<%= status === 'available' ? 'on' : '' %>">Stokta (<%= counts.available || 0 %>)</a>
+    <a href="?durum=reserved" class="<%= status === 'reserved' ? 'on' : '' %>">Rezerve (<%= counts.reserved || 0 %>)</a>
+    <a href="?durum=sold" class="<%= status === 'sold' ? 'on' : '' %>">Satılan (<%= counts.sold || 0 %>)</a>
+  </div>
+</div>
+
+<div class="admin-grid wide-left">
+  <div class="card flush">
+    <div class="table-wrap">
+      <table class="table">
+        <thead><tr><th>Kod</th><th>Durum</th><th>Sipariş</th><th class="right"></th></tr></thead>
+        <tbody>
+          <% if (!codes.length) { %><tr><td colspan="4" class="muted center">Kayıt yok.</td></tr><% } %>
+          <% codes.forEach(c => { %>
+            <tr>
+              <td data-label="Kod"><code class="code-inline"><%= c.code %></code></td>
+              <td data-label="Durum"><span class="status status-<%= c.status === 'available' ? 'ok' : c.status === 'reserved' ? 'warn' : 'muted' %>"><%= c.status === 'available' ? 'Stokta' : c.status === 'reserved' ? 'Rezerve' : 'Satıldı' %></span></td>
+              <td data-label="Sipariş"><% if (c.order_no) { %><a class="mono" href="/yonetim/siparisler/<%= c.order_no %>"><%= c.order_no %></a><% } else { %>—<% } %></td>
+              <td class="right">
+                <% if (c.status === 'available') { %>
+                <form action="/yonetim/kodlar/<%= c.id %>/sil" method="post" data-confirm="Bu kod silinsin mi?">
+                  <input type="hidden" name="_csrf" value="<%= csrf %>">
+                  <button class="icon-btn danger" type="submit" aria-label="Kodu sil"><%- icon('trash', 18) %></button>
+                </form>
+                <% } %>
+              </td>
+            </tr>
+          <% }) %>
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <form class="card form" action="/yonetim/urunler/<%= product.id %>/kodlar" method="post">
+    <input type="hidden" name="_csrf" value="<%= csrf %>">
+    <h2 class="h3">Toplu kod ekle</h2>
+    <p class="muted small">Her satıra bir kod yaz. Tekrar eden kodlar atlanır (en fazla 500).<% if (product.kind === 'account') { %> Hesap ilanında her satır bir hesabın teslim bilgisidir (ör. e-posta:şifre).<% } %></p>
+    <label class="field">
+      <span class="sr">Kodlar</span>
+      <textarea name="codes" rows="9" class="mono" placeholder="XXXX-XXXX-XXXX&#10;YYYY-YYYY-YYYY" required></textarea>
+    </label>
+    <button class="btn btn-primary btn-block" type="submit"><%- icon('plus', 18) %> Stoğa ekle</button>
+  </form>
+</div>
+
+<%- include('../partials/admin-footer') %>

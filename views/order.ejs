@@ -1,0 +1,64 @@
+<%- include('partials/header') %>
+<% const st = ORDER_STATUS[order.status] || { label: order.status, tone: 'muted' }; %>
+
+<div class="wrap page-head">
+  <nav class="crumbs"><a href="/hesabim">Siparişlerim</a> <span>/</span> <strong><%= order.order_no %></strong></nav>
+  <h1>Sipariş <span class="mono"><%= order.order_no %></span></h1>
+  <p><span class="status status-<%= st.tone %>"><%= st.label %></span> <span class="muted small"><%= date(order.created_at) %></span></p>
+</div>
+
+<div class="wrap cart-layout">
+  <section>
+    <% if (order.status === 'delivered') { %>
+      <div class="card delivered">
+        <h2 class="h3"><%- icon('key', 22) %> Ürün kodların</h2>
+        <p class="muted small">Kodlar aynı zamanda <strong><%= order.email %></strong> adresine gönderildi. Kimseyle paylaşma.</p>
+        <% order.items.forEach(it => { %>
+          <div class="code-group">
+            <h3><%= it.product_name %> <small>× <%= it.quantity %></small></h3>
+            <% it.codes.forEach(c => { %>
+              <div class="code-row">
+                <code><%= c.code %></code>
+                <button class="btn btn-ghost btn-sm" type="button" data-copy="<%= c.code %>"><%- icon('copy', 16) %> Kopyala</button>
+              </div>
+            <% }) %>
+          </div>
+        <% }) %>
+      </div>
+    <% } else if (order.status === 'pending') { %>
+      <div class="card">
+        <p>Bu sipariş için ödeme bekleniyor.</p>
+        <a class="btn btn-primary" href="/odeme/<%= order.order_no %>">Ödemeye devam et</a>
+      </div>
+    <% } else if (order.status === 'cancelled') { %>
+      <div class="card"><p>Bu sipariş iptal edildi; ürünler stoğa geri bırakıldı.</p><a class="btn btn-primary" href="/urunler">Alışverişe dön</a></div>
+    <% } else { %>
+      <div class="card"><p>Bu sipariş için iade yapıldı.</p></div>
+    <% } %>
+
+    <div class="card">
+      <h2 class="h3">Ürünler</h2>
+      <ul class="mini-items">
+        <% order.items.forEach(it => { %><li><span><%= it.product_name %><small>× <%= it.quantity %></small></span><b><%= money(it.unit_price_cents * it.quantity) %></b></li><% }) %>
+      </ul>
+    </div>
+  </section>
+
+  <aside class="summary">
+    <h2>Detaylar</h2>
+    <dl class="sum-list">
+      <div><dt>Ara toplam</dt><dd><%= money(order.subtotal_cents) %></dd></div>
+      <% if (order.discount_cents > 0) { %><div class="disc"><dt>İndirim <%= order.coupon_code ? '(' + order.coupon_code + ')' : '' %></dt><dd>−<%= money(order.discount_cents) %></dd></div><% } %>
+      <div class="total"><dt>Toplam</dt><dd><%= money(order.total_cents) %></dd></div>
+    </dl>
+    <dl class="kv small">
+      <div><dt>Ad soyad</dt><dd><%= order.full_name %></dd></div>
+      <div><dt>E-posta</dt><dd><%= order.email %></dd></div>
+      <div><dt>Ödeme</dt><dd><%= PAYMENT_METHODS[order.payment_method] %></dd></div>
+      <% if (order.delivered_at) { %><div><dt>Teslim</dt><dd><%= date(order.delivered_at) %></dd></div><% } %>
+    </dl>
+    <a class="btn btn-ghost btn-block" href="/iletisim?siparis=<%= order.order_no %>"><%- icon('headset', 18) %> Bu sipariş için destek al</a>
+  </aside>
+</div>
+
+<%- include('partials/footer') %>

@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="tr" data-theme="light">
+<head>
+<%- include('head') %>
+  <title><%= title ? title + ' · ' : '' %><%= site.name %></title>
+  <meta name="description" content="<%= metaDesc || 'Valorant Points, PUBG Mobile UC, Roblox Robux, Hay Day elmas ve oyun hesapları. Anında teslimat, güvenli alışveriş.' %>">
+  <meta property="og:title" content="<%= title ? title + ' · ' : '' %><%= site.name %>">
+  <meta property="og:type" content="website">
+</head>
+<body>
+<a class="skip" href="#icerik">İçeriğe geç</a>
+
+<header class="site-header">
+  <div class="wrap topbar">
+    <button class="icon-btn nav-toggle" type="button" aria-label="Menüyü aç" aria-expanded="false" aria-controls="menu" data-nav-toggle><%- icon('menu', 22) %></button>
+
+    <a class="logo" href="/" aria-label="<%= site.name %> ana sayfa">
+      <img src="/img/pinora-logo.png" alt="<%= site.name %>" width="145" height="38">
+    </a>
+
+    <form class="search" action="/urunler" method="get" role="search" autocomplete="off">
+      <%- icon('search', 18) %>
+      <input type="search" name="q" placeholder="Oyun, paket veya hesap ara…" aria-label="Ürün ara" maxlength="60" data-suggest>
+      <div class="suggest" hidden data-suggest-box></div>
+    </form>
+
+    <nav class="actions" aria-label="Hesap">
+      <button class="icon-btn theme-toggle" type="button" data-theme-toggle aria-label="Açık / koyu tema" title="Açık / koyu tema"><span class="i-moon"><%- icon('moon', 20) %></span><span class="i-sun"><%- icon('sun', 20) %></span></button>
+      <a class="icon-btn hide-sm" href="/siparis-takip" title="Sipariş takibi" aria-label="Sipariş takibi"><%- icon('package', 20) %></a>
+      <% if (user) { %>
+        <a class="btn btn-ghost btn-sm hide-sm" href="/hesabim"><%- icon('user', 18) %> <span><%= user.name.split(' ')[0] %></span></a>
+      <% } else { %>
+        <a class="btn btn-ghost btn-sm hide-sm" href="/giris">Giriş</a>
+        <a class="btn btn-primary btn-sm hide-sm" href="/kayit">Üye ol</a>
+      <% } %>
+      <a class="cart-btn" href="/sepet" aria-label="Sepet, <%= cartCount %> ürün">
+        <%- icon('cart', 21) %>
+        <% if (cartCount > 0) { %><span class="badge"><%= cartCount %></span><% } %>
+      </a>
+    </nav>
+  </div>
+
+  <div class="catbar">
+    <div class="wrap">
+      <ul class="catlist">
+        <li><a href="/urunler" class="<%= path === '/urunler' ? 'on' : '' %>">Tümü</a></li>
+        <% navCategories.forEach(c => { %>
+          <li><a href="/kategori/<%= c.slug %>" class="<%= path === '/kategori/' + c.slug ? 'on' : '' %>"><%= c.name %></a></li>
+        <% }) %>
+      </ul>
+    </div>
+  </div>
+
+  <div class="mobile-menu" id="menu" hidden>
+    <div class="wrap">
+      <a href="/"><%- icon('home', 19) %> Ana sayfa</a>
+      <a href="/urunler"><%- icon('grid', 19) %> Tüm ürünler</a>
+      <a href="/siparis-takip"><%- icon('package', 19) %> Sipariş takibi</a>
+      <a href="/sss"><%- icon('list', 19) %> Sıkça sorulan sorular</a>
+      <a href="/iletisim"><%- icon('headset', 19) %> İletişim</a>
+      <% if (user) { %>
+        <a href="/hesabim"><%- icon('user', 19) %> Hesabım</a>
+        <% if (user.role === 'admin') { %><a href="/yonetim"><%- icon('chart', 19) %> Yönetim paneli</a><% } %>
+        <form action="/cikis" method="post"><input type="hidden" name="_csrf" value="<%= csrf %>"><button type="submit"><%- icon('logout', 19) %> Çıkış yap</button></form>
+      <% } else { %>
+        <a href="/giris"><%- icon('user', 19) %> Giriş yap</a>
+        <a href="/kayit"><%- icon('plus', 19) %> Üye ol</a>
+      <% } %>
+    </div>
+  </div>
+</header>
+
+<%- include('flash') %>
+<main id="icerik">

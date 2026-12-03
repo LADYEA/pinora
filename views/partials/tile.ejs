@@ -1,0 +1,10 @@
+<%# Ürün/kategori kutusu: düz renk + gerçek logo + miktar. Kullanım: include('partials/tile', { p: ürün_veya_kategori, size: 'sm' | 'xs' | 'lg' | 'wide' }) %>
+<% const tsize = typeof size !== 'undefined' && size ? ' tile-' + size : ''; %>
+<div class="tile<%= tsize %>" style="--tile-bg:<%= p.tile_bg || '#1b1c20' %>;--tile-fg:<%= p.tile_fg || '#ffffff' %>">
+  <% if (p.image_url) { %>
+    <img class="tile-photo" src="<%= p.image_url %>" alt="" loading="lazy">
+  <% } else { %>
+    <% if (p.logo) { %><img class="tile-logo<%= /\.jpe?g$/i.test(p.logo) ? ' multiply' : '' %>" src="<%= p.logo %>" alt="" loading="lazy"><% } %>
+    <% if (p.amount_label) { %><span class="tile-amount"><%= p.amount_label %></span><% } %>
+  <% } %>
+</div>

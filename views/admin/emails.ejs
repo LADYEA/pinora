@@ -1,0 +1,29 @@
+<%- include('../partials/admin-header') %>
+
+<p class="notice"><%- icon('mail', 16) %>
+  <% if (smtp) { %>SMTP bağlı: e-postalar gerçekten gönderilir ve burada kayıt altına alınır.
+  <% } else { %>SMTP tanımlı değil: e-postalar gönderilmez, yalnızca burada kayıt altına alınır. Canlıda <code>SMTP_HOST</code> ortam değişkenlerini tanımlayınca otomatik gönderim başlar.<% } %>
+</p>
+
+<div class="card flush">
+  <div class="table-wrap">
+    <table class="table">
+      <thead><tr><th>Alıcı</th><th>Konu</th><th>Durum</th><th>Tarih</th></tr></thead>
+      <tbody>
+        <% if (!emails.length) { %><tr><td colspan="4" class="muted center">Henüz e-posta yok.</td></tr><% } %>
+        <% emails.forEach(e => { %>
+          <tr>
+            <td data-label="Alıcı"><%= e.to_email %></td>
+            <td data-label="Konu">
+              <details class="mail-peek"><summary><%= e.subject %></summary><pre><%= e.body %></pre></details>
+            </td>
+            <td data-label="Durum"><span class="status status-<%= e.status === 'sent' ? 'ok' : e.status === 'failed' ? 'danger' : 'muted' %>"><%= e.status === 'sent' ? 'Gönderildi' : e.status === 'failed' ? 'Hata' : 'Kaydedildi' %></span></td>
+            <td data-label="Tarih"><%= date(e.created_at) %></td>
+          </tr>
+        <% }) %>
+      </tbody>
+    </table>
+  </div>
+</div>
+
+<%- include('../partials/admin-footer') %>

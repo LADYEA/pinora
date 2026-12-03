@@ -1,0 +1,25 @@
+<%- include('partials/header') %>
+
+<div class="wrap narrow">
+  <div class="card form">
+    <h1 class="h2">Giriş yap</h1>
+    <p class="muted">Siparişlerini ve kodlarını tek yerden gör.</p>
+    <form action="/giris" method="post" novalidate>
+      <input type="hidden" name="_csrf" value="<%= csrf %>">
+      <label class="field <%= errors.email ? 'has-error' : '' %>">
+        <span>E-posta</span>
+        <input type="email" name="email" value="<%= old.email || '' %>" autocomplete="email" required maxlength="120" autofocus>
+        <%- include('partials/err', { name: 'email' }) %>
+      </label>
+      <label class="field <%= errors.password ? 'has-error' : '' %>">
+        <span>Şifre</span>
+        <input type="password" name="password" autocomplete="current-password" required>
+        <%- include('partials/err', { name: 'password' }) %>
+      </label>
+      <button class="btn btn-primary btn-block btn-lg" type="submit">Giriş yap</button>
+    </form>
+    <p class="center muted">Hesabın yok mu? <a href="/kayit">Üye ol</a></p>
+  </div>
+</div>
+
+<%- include('partials/footer') %>

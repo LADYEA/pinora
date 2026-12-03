@@ -1,0 +1,104 @@
+<%- include('partials/header') %>
+<% const hot = deals.length ? deals : featured.slice(0, 5); %>
+
+<section class="hero">
+  <div class="wrap hero-grid">
+    <div class="hero-copy">
+      <h1>Oyun kodların, ödemeden saniyeler sonra elinde.</h1>
+      <p class="lead">Valorant Points, PUBG Mobile UC, Roblox Robux, Hay Day elmas ve kontrol edilmiş PUBG Mobile hesapları. Üye olmadan al, kodu sipariş sayfanda ve e-postanda gör.</p>
+
+      <form class="hero-search" action="/urunler" method="get" role="search">
+        <%- icon('search', 20) %>
+        <input type="search" name="q" placeholder="Örn. “2050 VP” veya “660 UC”" aria-label="Ürün ara" maxlength="60">
+        <button class="btn btn-primary" type="submit">Ara</button>
+      </form>
+
+      <p class="quick">
+        <span>Sık aranan:</span>
+        <a href="/urunler?q=valorant">Valorant</a>
+        <a href="/urunler?q=pubg">PUBG Mobile</a>
+        <a href="/urunler?q=robux">Robux</a>
+        <a href="/urunler?q=heyday">Hay Day</a>
+        <a href="/urunler?q=steam">Steam</a>
+      </p>
+    </div>
+
+    <aside class="hot" aria-label="<%= deals.length ? 'Fırsatlar' : 'Öne çıkanlar' %>">
+      <div class="hot-head">
+        <h2><%= deals.length ? 'Fırsatlar' : 'Öne çıkanlar' %></h2>
+        <a class="link-arrow" href="/urunler">Tümü <%- icon('arrow', 15) %></a>
+      </div>
+      <ul class="hot-list">
+        <% hot.forEach(p => { const d = discountPct(p); %>
+          <li>
+            <a class="hot-row" href="/urun/<%= p.slug %>">
+              <%- include('partials/tile', { p, size: 'xs' }) %>
+              <span class="grow"><%= p.name %><small><%= p.category_name %></small></span>
+              <span class="hot-price">
+                <strong><%= money(p.price_cents) %><% if (d > 0) { %><span class="off">−%<%= d %></span><% } %></strong>
+                <% if (d > 0) { %><s><%= money(p.old_price_cents) %></s><% } %>
+              </span>
+            </a>
+          </li>
+        <% }) %>
+      </ul>
+    </aside>
+  </div>
+</section>
+
+<section class="wrap trust" aria-label="Neden Pinora">
+  <div><%- icon('bolt', 22) %><div><strong>Anında teslimat</strong><span>Ödeme onayından sonra kod otomatik gelir</span></div></div>
+  <div><%- icon('shield', 22) %><div><strong>Güvenli alışveriş</strong><span>Şifreli bağlantı, korunan sipariş sayfası</span></div></div>
+  <div><%- icon('headset', 22) %><div><strong>Destek</strong><span>Sorun olursa sipariş numaranla yaz</span></div></div>
+  <div><%- icon('tag', 22) %><div><strong>Kupon</strong><span>İlk alışverişe özel indirim kodu</span></div></div>
+</section>
+
+<section class="wrap section">
+  <header class="section-head">
+    <h2>Oyunlar</h2>
+    <a class="link-arrow" href="/urunler">Tüm ürünler <%- icon('arrow', 16) %></a>
+  </header>
+  <div class="cat-grid">
+    <% categories.forEach(c => { %>
+      <a class="ccard" href="/kategori/<%= c.slug %>">
+        <%- include('partials/tile', { p: c, size: 'wide' }) %>
+        <div class="ccard-body">
+          <h3><%= c.name %></h3>
+          <p><%= c.tagline %></p>
+          <span class="ccard-meta"><%= c.product_count %> ürün<% if (c.min_price) { %> · <%= money(c.min_price) %>’den başlayan<% } %></span>
+        </div>
+      </a>
+    <% }) %>
+  </div>
+</section>
+
+<section class="wrap section">
+  <header class="section-head">
+    <h2>Çok satanlar</h2>
+    <a class="link-arrow" href="/urunler?sirala=populer">Hepsini gör <%- icon('arrow', 16) %></a>
+  </header>
+  <div class="pgrid">
+    <% featured.forEach(p => { %><%- include('partials/product-card', { p }) %><% }) %>
+  </div>
+</section>
+
+<section class="wrap section">
+  <header class="section-head"><h2>Nasıl çalışır?</h2></header>
+  <ol class="steps">
+    <li><span class="step-n">1</span><h3>Ürünü seç</h3><p>Oyununu ve paketini seç, sepete ekle. Hesap oluşturmak zorunda değilsin.</p></li>
+    <li><span class="step-n">2</span><h3>Ödemeyi tamamla</h3><p>E-posta ve telefonunu gir, ödeme yöntemini seç. Stok sipariş boyunca senin için ayrılır.</p></li>
+    <li><span class="step-n">3</span><h3>Kodunu al</h3><p>Kod sipariş sayfanda belirir ve e-postana gönderilir. Oyunda “Kod Kullan” de, bitti.</p></li>
+  </ol>
+</section>
+
+<section class="wrap section">
+  <div class="cta">
+    <div>
+      <h2>İlk siparişine %10 indirim</h2>
+      <p>Sepette <strong class="code">HOSGELDIN10</strong> kodunu kullan, 100 ₺ ve üzeri alışverişlerde geçerli.</p>
+    </div>
+    <a class="btn btn-primary" href="/urunler">Alışverişe başla</a>
+  </div>
+</section>
+
+<%- include('partials/footer') %>

@@ -1,0 +1,39 @@
+<%- include('../partials/admin-header') %>
+
+<div class="toolbar">
+  <div class="status-tabs">
+    <a href="/yonetim/mesajlar" class="<%= !status ? 'on' : '' %>">Tümü</a>
+    <% Object.entries(MESSAGE_STATUS).forEach(([k, v]) => { %>
+      <a href="/yonetim/mesajlar?durum=<%= k %>" class="<%= status === k ? 'on' : '' %>"><%= v.label %></a>
+    <% }) %>
+  </div>
+</div>
+
+<div class="card flush">
+  <div class="table-wrap">
+    <table class="table">
+      <thead><tr><th>Konu</th><th>Gönderen</th><th>Sipariş</th><th>Tarih</th><th>Durum</th><th class="right">İşlem</th></tr></thead>
+      <tbody>
+        <% if (!messages.length) { %><tr><td colspan="6" class="muted center">Mesaj yok.</td></tr><% } %>
+        <% messages.forEach(m => { const st = MESSAGE_STATUS[m.status] || { label: m.status, tone: 'muted' }; %>
+          <tr class="<%= m.status === 'new' ? 'row-new' : '' %>">
+            <td data-label="Konu"><a href="/yonetim/mesajlar/<%= m.id %>"><strong><%= m.subject %></strong></a></td>
+            <td data-label="Gönderen"><%= m.name %><br><span class="muted small"><%= m.email %></span></td>
+            <td data-label="Sipariş"><% if (m.order_no) { %><a class="mono" href="/yonetim/siparisler/<%= m.order_no %>"><%= m.order_no %></a><% } else { %>—<% } %></td>
+            <td data-label="Tarih"><%= date(m.created_at) %></td>
+            <td data-label="Durum"><span class="status status-<%= st.tone %>"><%= st.label %></span></td>
+            <td class="right actions-cell">
+              <a class="icon-btn" href="/yonetim/mesajlar/<%= m.id %>" aria-label="Aç"><%- icon('eye', 18) %></a>
+              <form action="/yonetim/mesajlar/<%= m.id %>/sil" method="post" data-confirm="Mesaj silinsin mi?">
+                <input type="hidden" name="_csrf" value="<%= csrf %>">
+                <button class="icon-btn danger" type="submit" aria-label="Sil"><%- icon('trash', 18) %></button>
+              </form>
+            </td>
+          </tr>
+        <% }) %>
+      </tbody>
+    </table>
+  </div>
+</div>
+
+<%- include('../partials/admin-footer') %>

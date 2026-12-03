@@ -1,0 +1,35 @@
+<%- include('../partials/admin-header') %>
+
+<div class="toolbar">
+  <p class="muted">Kategoriler sitedeki menüyü ve ana sayfa kartlarını oluşturur.</p>
+  <a class="btn btn-primary" href="/yonetim/kategoriler/yeni"><%- icon('plus', 18) %> Yeni kategori</a>
+</div>
+
+<div class="card flush">
+  <div class="table-wrap">
+    <table class="table">
+      <thead><tr><th>Kategori</th><th>Tür</th><th>Ürün</th><th>Sıra</th><th>Durum</th><th class="right">İşlem</th></tr></thead>
+      <tbody>
+        <% categories.forEach(c => { %>
+          <tr>
+            <td data-label="Kategori"><div class="cell-media"><%- include('../partials/tile', { p: c, size: 'xs' }) %><div><strong><%= c.name %></strong><br><span class="muted small"><%= c.tagline %></span></div></div></td>
+            <td data-label="Tür"><%= c.kind === 'account' ? 'Hesap ilanı' : 'E-pin / kod' %></td>
+            <td data-label="Ürün"><%= c.product_count %></td>
+            <td data-label="Sıra"><%= c.sort_order %></td>
+            <td data-label="Durum"><span class="status status-<%= c.is_active ? 'ok' : 'muted' %>"><%= c.is_active ? 'Aktif' : 'Pasif' %></span></td>
+            <td class="right actions-cell">
+              <a class="icon-btn" href="/yonetim/urunler?kategori=<%= c.id %>" title="Ürünleri gör" aria-label="Ürünleri gör"><%- icon('package', 18) %></a>
+              <a class="icon-btn" href="/yonetim/kategoriler/<%= c.id %>/duzenle" title="Düzenle" aria-label="Düzenle"><%- icon('edit', 18) %></a>
+              <form action="/yonetim/kategoriler/<%= c.id %>/sil" method="post" data-confirm="“<%= c.name %>” kategorisi silinsin mi?">
+                <input type="hidden" name="_csrf" value="<%= csrf %>">
+                <button class="icon-btn danger" type="submit" title="Sil" aria-label="Sil"><%- icon('trash', 18) %></button>
+              </form>
+            </td>
+          </tr>
+        <% }) %>
+      </tbody>
+    </table>
+  </div>
+</div>
+
+<%- include('../partials/admin-footer') %>

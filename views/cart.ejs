@@ -1,0 +1,73 @@
+<%- include('partials/header') %>
+
+<div class="wrap page-head">
+  <h1>Sepetim</h1>
+</div>
+
+<div class="wrap">
+<% if (cart.items.length === 0) { %>
+  <div class="empty">
+    <%- icon('cart', 44) %>
+    <h2>Sepetin boş</h2>
+    <p>Beğendiğin bir paketi sepete ekle, sonrası çok kolay.</p>
+    <a class="btn btn-primary" href="/urunler">Ürünlere göz at</a>
+  </div>
+<% } else { %>
+  <div class="cart-layout">
+    <section class="cart-list" aria-label="Sepetteki ürünler">
+      <form action="/sepet/guncelle" method="post" id="cart-form">
+        <input type="hidden" name="_csrf" value="<%= csrf %>">
+        <% cart.items.forEach(({ product: p, qty, line }) => { %>
+        <div class="cart-row">
+          <a href="/urun/<%= p.slug %>" tabindex="-1" aria-hidden="true"><%- include('partials/tile', { p, size: 'sm' }) %></a>
+          <div class="cart-info">
+            <a class="cart-name" href="/urun/<%= p.slug %>"><%= p.name %></a>
+            <span class="muted small"><%= money(p.price_cents) %> / adet</span>
+          </div>
+          <% if (p.kind === 'account') { %>
+            <span class="muted small cart-qty">1 adet</span><input type="hidden" name="qty_<%= p.id %>" value="1">
+          <% } else { %>
+            <label class="cart-qty">
+              <span class="sr">Adet</span>
+              <select name="qty_<%= p.id %>" data-autosubmit>
+                <% for (let i = 1; i <= Math.min(maxQty, p.stock); i++) { %><option value="<%= i %>" <%= i === qty ? 'selected' : '' %>><%= i %></option><% } %>
+              </select>
+            </label>
+          <% } %>
+          <strong class="cart-line"><%= money(line) %></strong>
+          <button class="icon-btn danger" type="submit" formaction="/sepet/sil" name="product_id" value="<%= p.id %>" aria-label="<%= p.name %> ürününü sil"><%- icon('trash', 19) %></button>
+        </div>
+        <% }) %>
+        <noscript><button class="btn btn-ghost" type="submit">Sepeti güncelle</button></noscript>
+      </form>
+    </section>
+
+    <aside class="summary">
+      <h2>Sipariş özeti</h2>
+
+      <% if (coupon) { %>
+        <div class="coupon-on">
+          <span><%- icon('tag', 18) %> <strong><%= coupon.code %></strong> · %<%= coupon.percent %> indirim</span>
+          <form action="/sepet/kupon-kaldir" method="post"><input type="hidden" name="_csrf" value="<%= csrf %>"><button class="link-btn" type="submit">Kaldır</button></form>
+        </div>
+      <% } else { %>
+        <form class="coupon" action="/sepet/kupon" method="post">
+          <input type="hidden" name="_csrf" value="<%= csrf %>">
+          <input type="text" name="code" placeholder="Kupon kodun var mı?" aria-label="Kupon kodu" maxlength="24" autocapitalize="characters">
+          <button class="btn btn-ghost" type="submit">Uygula</button>
+        </form>
+      <% } %>
+
+      <dl class="sum-list">
+        <div><dt>Ara toplam (<%= cart.count %> ürün)</dt><dd><%= money(cart.subtotal) %></dd></div>
+        <% if (discount > 0) { %><div class="disc"><dt>İndirim</dt><dd>−<%= money(discount) %></dd></div><% } %>
+        <div class="total"><dt>Toplam</dt><dd><%= money(total) %></dd></div>
+      </dl>
+      <a class="btn btn-primary btn-block btn-lg" href="/odeme">Ödemeye geç <%- icon('arrow', 18) %></a>
+      <p class="muted small center">Dijital ürünler anında teslim edildiği için kullanılmış kodlarda iade yapılamaz.</p>
+    </aside>
+  </div>
+<% } %>
+</div>
+
+<%- include('partials/footer') %>

@@ -1,0 +1,11 @@
+<% if (flash && flash.length) { %>
+<div class="wrap flash-stack" role="status" aria-live="polite">
+  <% flash.forEach(m => { %>
+    <div class="flash flash-<%= m.type %>">
+      <%- icon(m.type === 'success' ? 'check' : m.type === 'error' ? 'x' : 'bolt', 18) %>
+      <span><%= m.text %></span>
+      <button type="button" class="flash-close" aria-label="Kapat" data-flash-close><%- icon('x', 16) %></button>
+    </div>
+  <% }) %>
+</div>
+<% } %>

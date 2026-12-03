@@ -1,0 +1,23 @@
+<%- include('../partials/admin-header') %>
+
+<div class="card flush">
+  <div class="table-wrap">
+    <table class="table">
+      <thead><tr><th>Ad soyad</th><th>E-posta</th><th>Rol</th><th>Sipariş</th><th>Harcama</th><th>Kayıt</th></tr></thead>
+      <tbody>
+        <% users.forEach(u => { %>
+          <tr>
+            <td data-label="Ad soyad"><strong><%= u.name %></strong></td>
+            <td data-label="E-posta"><%= u.email %></td>
+            <td data-label="Rol"><span class="status status-<%= u.role === 'admin' ? 'info' : 'muted' %>"><%= u.role === 'admin' ? 'Yönetici' : 'Müşteri' %></span></td>
+            <td data-label="Sipariş"><%= u.order_count %></td>
+            <td data-label="Harcama"><%= money(u.spent) %></td>
+            <td data-label="Kayıt"><%= date(u.created_at) %></td>
+          </tr>
+        <% }) %>
+      </tbody>
+    </table>
+  </div>
+</div>
+
+<%- include('../partials/admin-footer') %>

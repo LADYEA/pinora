@@ -1,0 +1,38 @@
+</main>
+
+<footer class="site-footer">
+  <div class="wrap foot-grid">
+    <div class="foot-brand">
+      <a class="logo" href="/" aria-label="<%= site.name %> ana sayfa">
+        <img src="/img/pinora-logo.png" alt="<%= site.name %>" width="132" height="35">
+      </a>
+      <p>Oyun bakiyeni, kodunu ya da hesabını saniyeler içinde, güvenle al. 7/24 otomatik teslimat.</p>
+      <ul class="pay-chips" aria-label="Ödeme yöntemleri">
+        <li>Kredi / Banka kartı</li><li>Havale / EFT</li><li>Mobil ödeme</li>
+      </ul>
+    </div>
+    <div>
+      <h4>Alışveriş</h4>
+      <ul>
+        <% navCategories.slice(0, 6).forEach(c => { %><li><a href="/kategori/<%= c.slug %>"><%= c.name %></a></li><% }) %>
+      </ul>
+    </div>
+    <div>
+      <h4>Yardım</h4>
+      <ul>
+        <li><a href="/siparis-takip">Sipariş takibi</a></li>
+        <li><a href="/sss">Sıkça sorulan sorular</a></li>
+        <li><a href="/iletisim">İletişim ve destek</a></li>
+        <li><a href="/kullanim-kosullari">Mesafeli satış koşulları</a></li>
+        <li><a href="/gizlilik-politikasi">Gizlilik ve KVKK</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="wrap foot-legal">
+    <p>© <%= new Date().getFullYear() %> <%= site.name %>. Tüm hakları saklıdır. Valorant, PUBG Mobile, Roblox, Hay Day ve Steam adları ve logoları ilgili sahiplerinin ticari markalarıdır; <%= site.name %> bu firmalarla resmî bir bağlantı içermez, adlar ve logolar yalnızca ürünün hangi oyuna ait olduğunu belirtmek için kullanılır.</p>
+  </div>
+</footer>
+
+<script src="/js/app.js" defer></script>
+</body>
+</html>

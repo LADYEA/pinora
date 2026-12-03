@@ -1,0 +1,27 @@
+# Render.com Blueprint — "New > Blueprint" ile bu repoyu bağlayınca servis otomatik kurulur.
+# Ücretsiz web servisi dosya sistemini kalıcı tutmadığı için veritabanı olarak Turso (libSQL) kullanılır.
+services:
+  - type: web
+    name: pinora
+    runtime: node
+    plan: free
+    buildCommand: npm ci
+    startCommand: npm start
+    healthCheckPath: /saglik
+    envVars:
+      - key: NODE_ENV
+        value: production
+      - key: NODE_VERSION
+        value: 22
+      - key: SESSION_SECRET
+        generateValue: true
+      - key: DATABASE_URL        # Turso: libsql://...turso.io
+        sync: false
+      - key: DATABASE_AUTH_TOKEN # Turso: turso db tokens create
+        sync: false
+      - key: ADMIN_EMAIL
+        value: admin@pinora.test
+      - key: ADMIN_PASSWORD
+        sync: false
+      - key: SITE_URL
+        sync: false

@@ -1,0 +1,35 @@
+<%- include('partials/header') %>
+
+<div class="wrap narrow-lg">
+  <div class="page-head flush"><h1><%= title %></h1><p class="muted small">Yürürlük tarihi: <%= date(new Date().toISOString().slice(0, 10) + ' 00:00:00').split(' ').slice(0, 3).join(' ') %></p></div>
+
+  <article class="prose-block">
+  <% if (doc === 'privacy') { %>
+    <h2>1. Hangi verileri topluyoruz?</h2>
+    <p>Sipariş verirken ad soyad, e-posta ve cep telefonu bilgini; üye olurken ek olarak şifreni (yalnızca geri döndürülemez şekilde şifrelenmiş olarak) saklarız. Kart bilgisi istemeyiz ve saklamayız.</p>
+    <h2>2. Verileri neden kullanıyoruz?</h2>
+    <p>Siparişini teslim etmek, sana sipariş e-postası göndermek, destek taleplerine dönmek ve yasal yükümlülükleri yerine getirmek için. Verilerini pazarlama amacıyla üçüncü kişilerle paylaşmayız.</p>
+    <h2>3. Çerezler</h2>
+    <p>Sepetini ve oturumunu hatırlamak için yalnızca zorunlu çerez kullanırız. Reklam veya izleme çerezi kullanmayız.</p>
+    <h2>4. KVKK kapsamındaki hakların</h2>
+    <p>6698 sayılı Kanun uyarınca verilerinin işlenip işlenmediğini öğrenme, düzeltme, silme ve itiraz etme hakkına sahipsin. Taleplerini <a href="/iletisim">iletişim formu</a> üzerinden iletebilirsin.</p>
+    <h2>5. Saklama süresi</h2>
+    <p>Sipariş kayıtları yasal saklama süresi boyunca, üyelik bilgileri hesabını silmeni isteyene kadar saklanır.</p>
+  <% } else { %>
+    <h2>1. Taraflar ve konu</h2>
+    <p>Bu metin, <%= site.name %> üzerinden dijital oyun ürünü (oyun kodu, bakiye paketi veya hesap) satın alan alıcı ile satıcı arasındaki mesafeli satış koşullarını belirler.</p>
+    <h2>2. Teslimat</h2>
+    <p>Ürünler dijitaldir ve ödeme onayından sonra sipariş sayfasında gösterilerek ve e-posta ile teslim edilir. Fiziksel gönderim yapılmaz.</p>
+    <h2>3. Cayma hakkı</h2>
+    <p>6502 sayılı Kanun ve Mesafeli Sözleşmeler Yönetmeliği uyarınca, elektronik ortamda anında ifa edilen ve tüketiciye anında teslim edilen gayri maddi mallarda cayma hakkı bulunmaz. Teslim edilen kodlar kullanılmış sayılır.</p>
+    <h2>4. Hatalı ürün</h2>
+    <p>Çalışmayan veya daha önce kullanılmış bir kod teslim edildiğinde, sipariş numarasıyla başvuran alıcıya kod yenilenir veya ücret iade edilir.</p>
+    <h2>5. Hesap satışları</h2>
+    <p>Oyun hesapları, oyun yayıncısının kullanım koşullarına tabidir. Alıcı, hesap devrinin yayıncı koşullarına aykırı olabileceğini bildiğini ve riski kabul ettiğini beyan eder.</p>
+    <h2>6. Uyuşmazlık</h2>
+    <p>Uyuşmazlıklarda Ticaret Bakanlığı’nca her yıl ilan edilen parasal sınırlar dahilinde Tüketici Hakem Heyetleri ve Tüketici Mahkemeleri yetkilidir.</p>
+  <% } %>
+  </article>
+</div>
+
+<%- include('partials/footer') %>

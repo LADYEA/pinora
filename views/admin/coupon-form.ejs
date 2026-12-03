@@ -1,0 +1,46 @@
+<%- include('../partials/admin-header') %>
+<% const editing = Boolean(coupon); %>
+
+<form class="card form wide" action="<%= editing ? '/yonetim/kuponlar/' + coupon.id : '/yonetim/kuponlar' %>" method="post" novalidate>
+  <input type="hidden" name="_csrf" value="<%= csrf %>">
+
+  <div class="two">
+    <label class="field <%= errors.code ? 'has-error' : '' %>">
+      <span>Kupon kodu</span>
+      <input type="text" name="code" value="<%= old.code || '' %>" required minlength="3" maxlength="24" autocapitalize="characters" placeholder="YAZ15">
+      <%- include('../partials/err', { name: 'code' }) %>
+    </label>
+    <label class="field <%= errors.percent ? 'has-error' : '' %>">
+      <span>İndirim yüzdesi (%)</span>
+      <input type="text" inputmode="numeric" name="percent" value="<%= old.percent || '' %>" required placeholder="10">
+      <%- include('../partials/err', { name: 'percent' }) %>
+    </label>
+  </div>
+
+  <div class="three">
+    <label class="field <%= errors.min_total ? 'has-error' : '' %>">
+      <span>Minimum sepet (₺)</span>
+      <input type="text" inputmode="decimal" name="min_total" value="<%= old.min_total || '' %>" placeholder="100,00">
+      <%- include('../partials/err', { name: 'min_total' }) %>
+    </label>
+    <label class="field <%= errors.max_uses ? 'has-error' : '' %>">
+      <span>Kullanım limiti</span>
+      <input type="text" inputmode="numeric" name="max_uses" value="<%= old.max_uses ?? '' %>" placeholder="Sınırsız">
+      <%- include('../partials/err', { name: 'max_uses' }) %>
+    </label>
+    <label class="field <%= errors.expires_at ? 'has-error' : '' %>">
+      <span>Son kullanma tarihi</span>
+      <input type="date" name="expires_at" value="<%= old.expires_at || '' %>">
+      <%- include('../partials/err', { name: 'expires_at' }) %>
+    </label>
+  </div>
+
+  <label class="check"><input type="checkbox" name="is_active" <%= old.is_active ? 'checked' : '' %>> <span>Kupon aktif</span></label>
+
+  <div class="form-actions">
+    <button class="btn btn-primary" type="submit"><%= editing ? 'Kaydet' : 'Kuponu oluştur' %></button>
+    <a class="btn btn-ghost" href="/yonetim/kuponlar">Vazgeç</a>
+  </div>
+</form>
+
+<%- include('../partials/admin-footer') %>

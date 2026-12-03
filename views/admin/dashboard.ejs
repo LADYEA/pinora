@@ -1,0 +1,58 @@
+<%- include('../partials/admin-header') %>
+<% const max = Math.max(...chart.map(c => c.total), 0); %>
+
+<section class="stat-grid">
+  <div class="stat"><span>Toplam ciro</span><strong><%= money(stats.revenue) %></strong><small><%= stats.delivered %> teslim edilen sipariş</small></div>
+  <div class="stat"><span>Bugünkü ciro</span><strong><%= money(stats.today_revenue) %></strong><small>Türkiye saatiyle</small></div>
+  <div class="stat <%= stats.pending > 0 ? 'warn' : '' %>"><span>Bekleyen sipariş</span><strong><%= stats.pending %></strong><small>Ödeme bekleniyor</small></div>
+  <div class="stat <%= stats.new_messages > 0 ? 'warn' : '' %>"><span>Yeni mesaj</span><strong><%= stats.new_messages %></strong><small><%= stats.customers %> kayıtlı müşteri</small></div>
+</section>
+
+<section class="admin-grid">
+  <div class="card">
+    <h2 class="h3">Son 14 gün ciro</h2>
+    <div class="bars" role="img" aria-label="Son 14 günlük ciro grafiği">
+      <% chart.forEach(c => { const h = max ? Math.max(2, Math.round(c.total / max * 100)) : 2; %>
+        <div class="bar" title="<%= c.label %> · <%= money(c.total) %> · <%= c.n %> sipariş"><span style="height:<%= h %>%"></span><em><%= c.label %></em></div>
+      <% }) %>
+    </div>
+  </div>
+
+  <div class="card">
+    <h2 class="h3">Stoğu azalanlar</h2>
+    <ul class="plain-list">
+      <% low.forEach(p => { %>
+        <li>
+          <a href="/yonetim/urunler/<%= p.id %>/kodlar"><%= p.name %></a>
+          <span class="status status-<%= p.stock === 0 ? 'danger' : p.stock <= 3 ? 'warn' : 'ok' %>"><%= p.stock %> adet</span>
+        </li>
+      <% }) %>
+    </ul>
+  </div>
+</section>
+
+<section class="admin-grid">
+  <div class="card">
+    <div class="card-head"><h2 class="h3">Son siparişler</h2><a class="link-arrow" href="/yonetim/siparisler">Tümü <%- icon('arrow', 16) %></a></div>
+    <ul class="plain-list">
+      <% recent.forEach(o => { const st = ORDER_STATUS[o.status] || { label: o.status, tone: 'muted' }; %>
+        <li>
+          <a href="/yonetim/siparisler/<%= o.order_no %>"><span class="mono"><%= o.order_no %></span> <span class="muted small"><%= o.full_name %></span></a>
+          <span><b><%= money(o.total_cents) %></b> <span class="status status-<%= st.tone %>"><%= st.label %></span></span>
+        </li>
+      <% }) %>
+    </ul>
+  </div>
+
+  <div class="card">
+    <div class="card-head"><h2 class="h3">Yeni mesajlar</h2><a class="link-arrow" href="/yonetim/mesajlar">Tümü <%- icon('arrow', 16) %></a></div>
+    <% if (msgs.length === 0) { %><p class="muted">Yeni mesaj yok.</p><% } %>
+    <ul class="plain-list">
+      <% msgs.forEach(m => { %>
+        <li><a href="/yonetim/mesajlar/<%= m.id %>"><%= m.subject %> <span class="muted small">· <%= m.name %></span></a><span class="muted small"><%= date(m.created_at) %></span></li>
+      <% }) %>
+    </ul>
+  </div>
+</section>
+
+<%- include('../partials/admin-footer') %>

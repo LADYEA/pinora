@@ -1,0 +1,97 @@
+<%- include('../partials/admin-header') %>
+<% const editing = Boolean(product); %>
+
+<form class="card form wide" action="<%= editing ? '/yonetim/urunler/' + product.id : '/yonetim/urunler' %>" method="post" novalidate>
+  <input type="hidden" name="_csrf" value="<%= csrf %>">
+
+  <div class="two">
+    <label class="field <%= errors.category_id ? 'has-error' : '' %>">
+      <span>Kategori</span>
+      <select name="category_id" required>
+        <option value="">Seçiniz…</option>
+        <% categories.forEach(c => { %><option value="<%= c.id %>" <%= String(old.category_id) === String(c.id) ? 'selected' : '' %>><%= c.name %><%= c.kind === 'account' ? ' (hesap ilanı)' : '' %></option><% }) %>
+      </select>
+      <%- include('../partials/err', { name: 'category_id' }) %>
+    </label>
+    <label class="field <%= errors.name ? 'has-error' : '' %>">
+      <span>Ürün adı</span>
+      <input type="text" name="name" value="<%= old.name || '' %>" required minlength="3" maxlength="120" placeholder="Örn. Valorant 2050 VP">
+      <%- include('../partials/err', { name: 'name' }) %>
+    </label>
+  </div>
+
+  <div class="two">
+    <label class="field <%= errors.amount_label ? 'has-error' : '' %>">
+      <span>Etiket <small class="hint inline">(görselde yazar)</small></span>
+      <input type="text" name="amount_label" value="<%= old.amount_label || '' %>" maxlength="40" placeholder="Örn. 2050 VP">
+      <%- include('../partials/err', { name: 'amount_label' }) %>
+    </label>
+    <label class="field <%= errors.slug ? 'has-error' : '' %>">
+      <span>Adres (slug) <small class="hint inline">(boşsa addan üretilir)</small></span>
+      <input type="text" name="slug" value="<%= old.slug || '' %>" maxlength="80" placeholder="valorant-2050-vp">
+      <%- include('../partials/err', { name: 'slug' }) %>
+    </label>
+  </div>
+
+  <div class="two">
+    <label class="field <%= errors.price ? 'has-error' : '' %>">
+      <span>Satış fiyatı (₺)</span>
+      <input type="text" inputmode="decimal" name="price" value="<%= old.price || '' %>" required placeholder="439,90">
+      <%- include('../partials/err', { name: 'price' }) %>
+    </label>
+    <label class="field <%= errors.old_price ? 'has-error' : '' %>">
+      <span>Eski fiyat (₺) <small class="hint inline">(indirim göstermek için)</small></span>
+      <input type="text" inputmode="decimal" name="old_price" value="<%= old.old_price || '' %>" placeholder="459,90">
+      <%- include('../partials/err', { name: 'old_price' }) %>
+    </label>
+  </div>
+
+  <label class="field <%= errors.short_desc ? 'has-error' : '' %>">
+    <span>Kısa açıklama</span>
+    <input type="text" name="short_desc" value="<%= old.short_desc || '' %>" maxlength="160">
+    <%- include('../partials/err', { name: 'short_desc' }) %>
+  </label>
+
+  <label class="field <%= errors.description ? 'has-error' : '' %>">
+    <span>Açıklama</span>
+    <textarea name="description" rows="4" maxlength="3000"><%= old.description || '' %></textarea>
+    <%- include('../partials/err', { name: 'description' }) %>
+  </label>
+
+  <label class="field <%= errors.attrs ? 'has-error' : '' %>">
+    <span>Özellikler <small class="hint inline">(hesap ilanları için; her satır “Başlık: Değer”)</small></span>
+    <textarea name="attrs" rows="5" maxlength="1500" placeholder="Seviye: 82&#10;En yüksek derece: Conqueror"><%= old.attrs || '' %></textarea>
+    <%- include('../partials/err', { name: 'attrs' }) %>
+  </label>
+
+  <label class="field <%= errors.image_url ? 'has-error' : '' %>">
+    <span>Özel görsel adresi <small class="hint inline">(boşsa kategori logosu + miktar kutusu gösterilir; <code>/img/…</code> ya da https://…)</small></span>
+    <input type="text" inputmode="url" name="image_url" value="<%= old.image_url || '' %>" maxlength="500" placeholder="/img/urunler/ornek.jpg">
+    <%- include('../partials/err', { name: 'image_url' }) %>
+  </label>
+
+  <div class="three">
+    <label class="field <%= errors.sort_order ? 'has-error' : '' %>">
+      <span>Sıra</span>
+      <input type="text" inputmode="numeric" name="sort_order" value="<%= old.sort_order ?? '0' %>">
+      <%- include('../partials/err', { name: 'sort_order' }) %>
+    </label>
+    <label class="check"><input type="checkbox" name="is_active" <%= old.is_active ? 'checked' : '' %>> <span>Satışta (aktif)</span></label>
+    <label class="check"><input type="checkbox" name="is_featured" <%= old.is_featured ? 'checked' : '' %>> <span>Ana sayfada öne çıkar</span></label>
+  </div>
+
+  <% if (!editing) { %>
+  <label class="field">
+    <span>İlk stok kodları <small class="hint inline">(isteğe bağlı; her satıra bir kod. Hesap ilanında bir satır = bir ilan)</small></span>
+    <textarea name="codes" rows="4" class="mono" placeholder="XXXX-XXXX-XXXX"><%= old.codes || '' %></textarea>
+  </label>
+  <% } %>
+
+  <div class="form-actions">
+    <button class="btn btn-primary" type="submit"><%= editing ? 'Değişiklikleri kaydet' : 'Ürünü ekle' %></button>
+    <a class="btn btn-ghost" href="/yonetim/urunler">Vazgeç</a>
+    <% if (editing) { %><a class="btn btn-ghost" href="/yonetim/urunler/<%= product.id %>/kodlar"><%- icon('key', 18) %> Stok kodları</a><% } %>
+  </div>
+</form>
+
+<%- include('../partials/admin-footer') %>

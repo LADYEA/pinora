@@ -1,0 +1,33 @@
+<%- include('partials/header') %>
+
+<div class="wrap narrow">
+  <div class="card pay-card">
+    <span class="pill warn">Test ödeme ortamı</span>
+    <h1>Ödemeyi onayla</h1>
+    <p class="muted">Gerçek bir ödeme alınmaz. Aşağıdaki buton, ödeme sağlayıcısından gelen “başarılı” yanıtını simüle eder ve ürünlerini teslim eder.</p>
+
+    <dl class="kv">
+      <div><dt>Sipariş no</dt><dd class="mono"><%= order.order_no %></dd></div>
+      <div><dt>Yöntem</dt><dd><%= PAYMENT_METHODS[order.payment_method] %></dd></div>
+      <div><dt>Tutar</dt><dd><strong><%= money(order.total_cents) %></strong></dd></div>
+      <div><dt>Stok rezervasyonu</dt><dd><span class="timer" data-expires="<%= expiresAt %>">…</span></dd></div>
+    </dl>
+
+    <ul class="mini-items">
+      <% order.items.forEach(it => { %><li><span><%= it.product_name %><small>× <%= it.quantity %></small></span><b><%= money(it.unit_price_cents * it.quantity) %></b></li><% }) %>
+    </ul>
+
+    <div class="pay-actions">
+      <form action="/odeme/<%= order.order_no %>/onayla" method="post">
+        <input type="hidden" name="_csrf" value="<%= csrf %>">
+        <button class="btn btn-primary btn-lg btn-block" type="submit"><%- icon('check', 20) %> Ödemeyi tamamla (test)</button>
+      </form>
+      <form action="/odeme/<%= order.order_no %>/iptal" method="post" data-confirm="Siparişi iptal etmek istediğine emin misin?">
+        <input type="hidden" name="_csrf" value="<%= csrf %>">
+        <button class="btn btn-ghost btn-block" type="submit">Siparişi iptal et</button>
+      </form>
+    </div>
+  </div>
+</div>
+
+<%- include('partials/footer') %>

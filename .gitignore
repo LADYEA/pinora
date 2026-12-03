@@ -1,0 +1,13 @@
+node_modules/
+.env
+data/
+*.db
+*.db-wal
+*.db-shm
+.claude/
+.DS_Store
+npm-debug.log*
+
+# Müşteri görüşme kanıtları kişisel veri içerebilir: depoya gitmesin (açıklama dosyası hariç)
+docs/kanit/*
+!docs/kanit/README.md

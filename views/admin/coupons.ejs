@@ -1,0 +1,41 @@
+<%- include('../partials/admin-header') %>
+
+<div class="toolbar">
+  <p class="muted">Sepette uygulanan yüzde indirim kuponları.</p>
+  <a class="btn btn-primary" href="/yonetim/kuponlar/yeni"><%- icon('plus', 18) %> Yeni kupon</a>
+</div>
+
+<div class="card flush">
+  <div class="table-wrap">
+    <table class="table">
+      <thead><tr><th>Kod</th><th>İndirim</th><th>Min. sepet</th><th>Kullanım</th><th>Son tarih</th><th>Durum</th><th class="right">İşlem</th></tr></thead>
+      <tbody>
+        <% if (!coupons.length) { %><tr><td colspan="7" class="muted center">Henüz kupon yok.</td></tr><% } %>
+        <% coupons.forEach(c => { const expired = c.expires_at && c.expires_at < today; const full = c.max_uses !== null && c.used_count >= c.max_uses; %>
+          <tr>
+            <td data-label="Kod"><code class="code-inline"><%= c.code %></code></td>
+            <td data-label="İndirim">%<%= c.percent %></td>
+            <td data-label="Min. sepet"><%= c.min_total_cents ? money(c.min_total_cents) : '—' %></td>
+            <td data-label="Kullanım"><%= c.used_count %><%= c.max_uses !== null ? ' / ' + c.max_uses : '' %></td>
+            <td data-label="Son tarih"><%= c.expires_at || '—' %></td>
+            <td data-label="Durum">
+              <% if (!c.is_active) { %><span class="status status-muted">Pasif</span>
+              <% } else if (expired) { %><span class="status status-danger">Süresi doldu</span>
+              <% } else if (full) { %><span class="status status-warn">Limit doldu</span>
+              <% } else { %><span class="status status-ok">Aktif</span><% } %>
+            </td>
+            <td class="right actions-cell">
+              <a class="icon-btn" href="/yonetim/kuponlar/<%= c.id %>/duzenle" title="Düzenle" aria-label="Düzenle"><%- icon('edit', 18) %></a>
+              <form action="/yonetim/kuponlar/<%= c.id %>/sil" method="post" data-confirm="“<%= c.code %>” kuponu silinsin mi?">
+                <input type="hidden" name="_csrf" value="<%= csrf %>">
+                <button class="icon-btn danger" type="submit" title="Sil" aria-label="Sil"><%- icon('trash', 18) %></button>
+              </form>
+            </td>
+          </tr>
+        <% }) %>
+      </tbody>
+    </table>
+  </div>
+</div>
+
+<%- include('../partials/admin-footer') %>

@@ -1,0 +1,75 @@
+<%- include('partials/header') %>
+
+<div class="wrap page-head">
+  <nav class="crumbs"><a href="/sepet">Sepet</a> <span>/</span> <strong>Ödeme</strong></nav>
+  <h1>Siparişi tamamla</h1>
+</div>
+
+<div class="wrap cart-layout">
+  <form class="card form" action="/odeme" method="post" novalidate>
+    <input type="hidden" name="_csrf" value="<%= csrf %>">
+
+    <h2 class="h3">İletişim bilgileri</h2>
+    <p class="muted small">Kodların bu e-posta adresine de gönderilir. Üye olmana gerek yok.</p>
+
+    <label class="field <%= errors.full_name ? 'has-error' : '' %>">
+      <span>Ad soyad</span>
+      <input type="text" name="full_name" value="<%= old.full_name || '' %>" autocomplete="name" required minlength="3" maxlength="80">
+      <%- include('partials/err', { name: 'full_name' }) %>
+    </label>
+
+    <div class="two">
+      <label class="field <%= errors.email ? 'has-error' : '' %>">
+        <span>E-posta</span>
+        <input type="email" name="email" value="<%= old.email || '' %>" autocomplete="email" required maxlength="120">
+        <%- include('partials/err', { name: 'email' }) %>
+      </label>
+      <label class="field <%= errors.phone ? 'has-error' : '' %>">
+        <span>Cep telefonu</span>
+        <input type="tel" name="phone" value="<%= old.phone || '' %>" autocomplete="tel" inputmode="tel" placeholder="05xx xxx xx xx" required>
+        <%- include('partials/err', { name: 'phone' }) %>
+      </label>
+    </div>
+
+    <h2 class="h3">Ödeme yöntemi</h2>
+    <div class="pay-options <%= errors.payment_method ? 'has-error' : '' %>">
+      <% Object.entries(PAYMENT_METHODS).forEach(([key, label]) => { %>
+        <label class="pay-opt">
+          <input type="radio" name="payment_method" value="<%= key %>" <%= (old.payment_method || 'card') === key ? 'checked' : '' %>>
+          <span><%- icon(key === 'card' ? 'card' : key === 'eft' ? 'mail' : 'bolt', 22) %> <b><%= label %></b></span>
+        </label>
+      <% }) %>
+    </div>
+    <%- include('partials/err', { name: 'payment_method' }) %>
+    <p class="notice small"><%- icon('lock', 16) %> Bu site demo ödeme ortamıyla çalışır; gerçek kart bilgisi istenmez ve tahsilat yapılmaz.</p>
+
+    <label class="check <%= errors.terms ? 'has-error' : '' %>">
+      <input type="checkbox" name="terms" <%= old.terms ? 'checked' : '' %> required>
+      <span><a href="/kullanim-kosullari" target="_blank" rel="noopener">Mesafeli satış sözleşmesini</a> ve <a href="/gizlilik-politikasi" target="_blank" rel="noopener">KVKK aydınlatma metnini</a> okudum, dijital ürünlerde kullanılmış kodların iade edilemeyeceğini kabul ediyorum.</span>
+    </label>
+    <%- include('partials/err', { name: 'terms' }) %>
+
+    <button class="btn btn-primary btn-lg btn-block" type="submit">Siparişi oluştur · <%= money(total) %></button>
+  </form>
+
+  <aside class="summary">
+    <h2>Sipariş özeti</h2>
+    <ul class="mini-items">
+      <% cart.items.forEach(({ product: p, qty, line }) => { %>
+        <li>
+          <%- include('partials/tile', { p, size: 'xs' }) %>
+          <span><%= p.name %><small>× <%= qty %></small></span>
+          <b><%= money(line) %></b>
+        </li>
+      <% }) %>
+    </ul>
+    <dl class="sum-list">
+      <div><dt>Ara toplam</dt><dd><%= money(cart.subtotal) %></dd></div>
+      <% if (discount > 0) { %><div class="disc"><dt>İndirim (<%= coupon.code %>)</dt><dd>−<%= money(discount) %></dd></div><% } %>
+      <div class="total"><dt>Toplam</dt><dd><%= money(total) %></dd></div>
+    </dl>
+    <a class="link-btn" href="/sepet">← Sepete dön</a>
+  </aside>
+</div>
+
+<%- include('partials/footer') %>

@@ -1,0 +1,17 @@
+Marka logoları — kaynak ve not
+================================
+Dosyalar Wikimedia Commons'tan alınmıştır (SVG'lerin PNG sürümleri, Hay Day için JPEG):
+  valorant.png     File:Valorant logo - pink color version.svg
+  pubg-mobile.png  File:PUBG Mobile simple logo black.svg
+  roblox.png       File:Roblox Logo Black.svg
+  hay-day.jpg      File:HayDay.jpg
+  steam.png        File:Steam icon logo.svg
+(commons.wikimedia.org/wiki/File:<dosya adı>)
+
+Commons bu dosyaları "public domain" (basit logo) olarak işaretlemiştir; ancak marka (ticari marka) hakları
+ilgili şirketlere (Riot Games, Krafton/Tencent, Roblox Corp., Supercell, Valve) aittir.
+Siteler bu logoları yalnızca ürünün hangi oyuna ait olduğunu belirtmek için kullanır; resmî bağlantı iması
+taşımamalıdır (altbilgideki feragat metni bunun içindir). Müşteriye teslimden önce kullanım izni/uygunluğu kontrol edin.
+
+Site logosu (public/img/pinora-logo.png, pinora-logo-buyuk.png, pinora-icon.png) öğrencinin kendi Pinora logosudur;
+boyutları küçültülmüş sürümlerdir, orijinal dosya öğrencide saklanır.

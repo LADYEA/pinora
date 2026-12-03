@@ -1,0 +1,76 @@
+<%- include('partials/header') %>
+
+<div class="wrap page-head">
+  <h1>Hesabım</h1>
+  <p class="muted"><%= user.email %></p>
+</div>
+
+<div class="wrap cart-layout">
+  <section>
+    <div class="card">
+      <h2 class="h3">Siparişlerim</h2>
+      <% if (orders.length === 0) { %>
+        <p class="muted">Henüz siparişin yok.</p>
+        <a class="btn btn-primary" href="/urunler">Alışverişe başla</a>
+      <% } else { %>
+        <div class="table-wrap">
+          <table class="table">
+            <thead><tr><th>Sipariş</th><th>Tarih</th><th>Tutar</th><th>Durum</th><th></th></tr></thead>
+            <tbody>
+              <% orders.forEach(o => { const st = ORDER_STATUS[o.status] || { label: o.status, tone: 'muted' }; %>
+                <tr>
+                  <td data-label="Sipariş" class="mono"><%= o.order_no %></td>
+                  <td data-label="Tarih"><%= date(o.created_at) %></td>
+                  <td data-label="Tutar"><%= money(o.total_cents) %></td>
+                  <td data-label="Durum"><span class="status status-<%= st.tone %>"><%= st.label %></span></td>
+                  <td><a class="btn btn-ghost btn-sm" href="/siparis/<%= o.order_no %>">Görüntüle</a></td>
+                </tr>
+              <% }) %>
+            </tbody>
+          </table>
+        </div>
+      <% } %>
+    </div>
+  </section>
+
+  <aside>
+    <form class="card form" action="/hesabim/profil" method="post" novalidate>
+      <h2 class="h3">Profil</h2>
+      <input type="hidden" name="_csrf" value="<%= csrf %>">
+      <label class="field <%= errors.name ? 'has-error' : '' %>">
+        <span>Ad soyad</span>
+        <input type="text" name="name" value="<%= old.name || '' %>" required minlength="3" maxlength="80">
+        <%- include('partials/err', { name: 'name' }) %>
+      </label>
+      <button class="btn btn-ghost btn-block" type="submit">Kaydet</button>
+    </form>
+
+    <details class="card form" <%= typeof passwordFormOpen !== 'undefined' && passwordFormOpen ? 'open' : '' %>>
+      <summary class="h3">Şifre değiştir</summary>
+      <form action="/hesabim/sifre" method="post" novalidate>
+        <input type="hidden" name="_csrf" value="<%= csrf %>">
+        <label class="field <%= errors.current ? 'has-error' : '' %>">
+          <span>Mevcut şifre</span>
+          <input type="password" name="current" autocomplete="current-password" required>
+          <%- include('partials/err', { name: 'current' }) %>
+        </label>
+        <label class="field <%= errors.password ? 'has-error' : '' %>">
+          <span>Yeni şifre</span>
+          <input type="password" name="password" autocomplete="new-password" required minlength="8" maxlength="72">
+          <%- include('partials/err', { name: 'password' }) %>
+        </label>
+        <label class="field <%= errors.password2 ? 'has-error' : '' %>">
+          <span>Yeni şifre (tekrar)</span>
+          <input type="password" name="password2" autocomplete="new-password" required>
+          <%- include('partials/err', { name: 'password2' }) %>
+        </label>
+        <button class="btn btn-ghost btn-block" type="submit">Şifreyi değiştir</button>
+      </form>
+    </details>
+
+    <% if (user.role === 'admin') { %><a class="btn btn-primary btn-block" href="/yonetim"><%- icon('chart', 18) %> Yönetim paneli</a><% } %>
+    <form action="/cikis" method="post"><input type="hidden" name="_csrf" value="<%= csrf %>"><button class="btn btn-ghost btn-block" type="submit"><%- icon('logout', 18) %> Çıkış yap</button></form>
+  </aside>
+</div>
+
+<%- include('partials/footer') %>

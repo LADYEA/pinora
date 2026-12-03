@@ -1,0 +1,53 @@
+<%- include('partials/header') %>
+
+<div class="wrap page-head">
+  <h1>İletişim ve destek</h1>
+  <p class="muted">Siparişinle ilgili sorular, fatura talepleri ve önerilerin için bize yaz. Mesajlara genellikle aynı gün dönüş yaparız.</p>
+</div>
+
+<div class="wrap cart-layout">
+  <form class="card form" action="/iletisim" method="post" novalidate>
+    <input type="hidden" name="_csrf" value="<%= csrf %>">
+    <div class="two">
+      <label class="field <%= errors.name ? 'has-error' : '' %>">
+        <span>Ad soyad</span>
+        <input type="text" name="name" value="<%= old.name || '' %>" autocomplete="name" required minlength="2" maxlength="80">
+        <%- include('partials/err', { name: 'name' }) %>
+      </label>
+      <label class="field <%= errors.email ? 'has-error' : '' %>">
+        <span>E-posta</span>
+        <input type="email" name="email" value="<%= old.email || '' %>" autocomplete="email" required maxlength="120">
+        <%- include('partials/err', { name: 'email' }) %>
+      </label>
+    </div>
+    <div class="two">
+      <label class="field <%= errors.subject ? 'has-error' : '' %>">
+        <span>Konu</span>
+        <input type="text" name="subject" value="<%= old.subject || '' %>" required minlength="3" maxlength="120">
+        <%- include('partials/err', { name: 'subject' }) %>
+      </label>
+      <label class="field <%= errors.order_no ? 'has-error' : '' %>">
+        <span>Sipariş no <small class="hint inline">(varsa)</small></span>
+        <input type="text" name="order_no" value="<%= old.order_no || '' %>" maxlength="30" autocapitalize="characters">
+        <%- include('partials/err', { name: 'order_no' }) %>
+      </label>
+    </div>
+    <label class="field <%= errors.body ? 'has-error' : '' %>">
+      <span>Mesajın</span>
+      <textarea name="body" rows="6" required minlength="10" maxlength="2000"><%= old.body || '' %></textarea>
+      <%- include('partials/err', { name: 'body' }) %>
+    </label>
+    <button class="btn btn-primary btn-lg" type="submit"><%- icon('mail', 18) %> Gönder</button>
+  </form>
+
+  <aside class="summary">
+    <h2>Hızlı yardım</h2>
+    <ul class="help-list">
+      <li><%- icon('package', 20) %><div><strong>Kodum gelmedi</strong><span>Önce <a href="/siparis-takip">sipariş takibi</a> sayfasından kontrol et.</span></div></li>
+      <li><%- icon('clock', 20) %><div><strong>Destek saatleri</strong><span>Her gün 09:00 – 24:00</span></div></li>
+      <li><%- icon('list', 20) %><div><strong>Sık sorulanlar</strong><span><a href="/sss">SSS sayfasına</a> göz at.</span></div></li>
+    </ul>
+  </aside>
+</div>
+
+<%- include('partials/footer') %>

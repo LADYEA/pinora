@@ -1,0 +1,28 @@
+<% const disc = discountPct(p); %>
+<article class="pcard <%= p.stock <= 0 ? 'is-out' : '' %>">
+  <a class="pcard-media" href="/urun/<%= p.slug %>" tabindex="-1" aria-hidden="true">
+    <%- include('tile', { p }) %>
+    <% if (p.stock <= 0) { %><span class="tag tag-out">Tükendi</span>
+    <% } else if (disc > 0) { %><span class="tag tag-sale">%<%= disc %> indirim</span>
+    <% } else if (p.stock <= 3) { %><span class="tag tag-low">Son <%= p.stock %> adet</span><% } %>
+  </a>
+  <div class="pcard-body">
+    <p class="pcard-cat"><%= p.category_name %></p>
+    <h3 class="pcard-title"><a href="/urun/<%= p.slug %>"><%= p.name %></a></h3>
+    <div class="pcard-foot">
+      <div class="price">
+        <strong><%= money(p.price_cents) %></strong>
+        <% if (p.old_price_cents && p.old_price_cents > p.price_cents) { %><s><%= money(p.old_price_cents) %></s><% } %>
+      </div>
+      <% if (p.stock > 0) { %>
+        <form action="/sepet/ekle" method="post">
+          <input type="hidden" name="_csrf" value="<%= csrf %>">
+          <input type="hidden" name="product_id" value="<%= p.id %>">
+          <button class="btn btn-ghost btn-sm btn-block" type="submit" aria-label="<%= p.name %> sepete ekle">Sepete ekle</button>
+        </form>
+      <% } else { %>
+        <span class="muted small">Stokta yok</span>
+      <% } %>
+    </div>
+  </div>
+</article>

@@ -1,0 +1,24 @@
+<%- include('partials/header') %>
+
+<div class="wrap narrow">
+  <div class="card form">
+    <h1 class="h2">Sipariş takibi</h1>
+    <p class="muted">Üye olmadan verdiğin siparişi, sipariş numarası ve e-posta adresinle görüntüleyebilirsin.</p>
+    <form action="/siparis-takip" method="post" novalidate>
+      <input type="hidden" name="_csrf" value="<%= csrf %>">
+      <label class="field <%= errors.order_no ? 'has-error' : '' %>">
+        <span>Sipariş numarası</span>
+        <input type="text" name="order_no" value="<%= old.order_no || '' %>" placeholder="PN-241201-AB12C" required maxlength="30" autocapitalize="characters">
+        <%- include('partials/err', { name: 'order_no' }) %>
+      </label>
+      <label class="field <%= errors.email ? 'has-error' : '' %>">
+        <span>E-posta</span>
+        <input type="email" name="email" value="<%= old.email || '' %>" required maxlength="120" autocomplete="email">
+        <%- include('partials/err', { name: 'email' }) %>
+      </label>
+      <button class="btn btn-primary btn-block btn-lg" type="submit">Siparişi göster</button>
+    </form>
+  </div>
+</div>
+
+<%- include('partials/footer') %>

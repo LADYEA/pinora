@@ -1,0 +1,46 @@
+<%- include('../partials/admin-header') %>
+
+<div class="toolbar">
+  <form class="toolbar-form" action="/yonetim/urunler" method="get">
+    <input type="search" name="q" value="<%= q %>" placeholder="Ürün ara…" aria-label="Ürün ara">
+    <select name="kategori" aria-label="Kategori">
+      <option value="">Tüm kategoriler</option>
+      <% categories.forEach(c => { %><option value="<%= c.id %>" <%= cat === c.id ? 'selected' : '' %>><%= c.name %></option><% }) %>
+    </select>
+    <button class="btn btn-ghost" type="submit">Filtrele</button>
+  </form>
+  <a class="btn btn-primary" href="/yonetim/urunler/yeni"><%- icon('plus', 18) %> Yeni ürün</a>
+</div>
+
+<div class="card flush">
+  <div class="table-wrap">
+    <table class="table">
+      <thead><tr><th>Ürün</th><th>Kategori</th><th>Fiyat</th><th>Stok</th><th>Satılan</th><th>Durum</th><th class="right">İşlem</th></tr></thead>
+      <tbody>
+        <% if (!products.length) { %><tr><td colspan="7" class="muted center">Ürün bulunamadı.</td></tr><% } %>
+        <% products.forEach(p => { %>
+          <tr>
+            <td data-label="Ürün">
+              <div class="cell-media"><%- include('../partials/tile', { p, size: 'xs' }) %><div><a href="/yonetim/urunler/<%= p.id %>/duzenle"><strong><%= p.name %></strong></a><% if (p.is_featured) { %> <span class="pill small">Öne çıkan</span><% } %></div></div>
+            </td>
+            <td data-label="Kategori"><%= p.category_name %></td>
+            <td data-label="Fiyat"><%= money(p.price_cents) %></td>
+            <td data-label="Stok"><span class="status status-<%= p.stock === 0 ? 'danger' : p.stock <= 3 ? 'warn' : 'ok' %>"><%= p.stock %></span></td>
+            <td data-label="Satılan"><%= p.sold %></td>
+            <td data-label="Durum"><span class="status status-<%= p.is_active ? 'ok' : 'muted' %>"><%= p.is_active ? 'Aktif' : 'Pasif' %></span></td>
+            <td class="right actions-cell">
+              <a class="icon-btn" href="/yonetim/urunler/<%= p.id %>/kodlar" title="Stok kodları" aria-label="Stok kodları"><%- icon('key', 18) %></a>
+              <a class="icon-btn" href="/yonetim/urunler/<%= p.id %>/duzenle" title="Düzenle" aria-label="Düzenle"><%- icon('edit', 18) %></a>
+              <form action="/yonetim/urunler/<%= p.id %>/sil" method="post" data-confirm="“<%= p.name %>” silinsin mi? Bu işlem geri alınamaz.">
+                <input type="hidden" name="_csrf" value="<%= csrf %>">
+                <button class="icon-btn danger" type="submit" title="Sil" aria-label="Sil"><%- icon('trash', 18) %></button>
+              </form>
+            </td>
+          </tr>
+        <% }) %>
+      </tbody>
+    </table>
+  </div>
+</div>
+
+<%- include('../partials/admin-footer') %>

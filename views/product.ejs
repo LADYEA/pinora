@@ -1,0 +1,88 @@
+<%- include('partials/header') %>
+<% const disc = discountPct(product); const attrs = parseAttrs(product.attrs); %>
+
+<div class="wrap page-head">
+  <nav class="crumbs" aria-label="Sayfa yolu">
+    <a href="/">Ana sayfa</a> <span>/</span>
+    <a href="/kategori/<%= product.category_slug %>"><%= product.category_name %></a> <span>/</span>
+    <strong><%= product.name %></strong>
+  </nav>
+</div>
+
+<div class="wrap pdp">
+  <div class="pdp-media">
+    <%- include('partials/tile', { p: product, size: 'lg' }) %>
+    <ul class="pdp-points">
+      <li><%- icon('bolt', 18) %> Ödeme sonrası anında teslim</li>
+      <li><%- icon('shield', 18) %> Kod sipariş sayfanda ve e-postanda</li>
+      <li><%- icon('headset', 18) %> Sorun olursa destek yanında</li>
+    </ul>
+  </div>
+
+  <div class="pdp-info">
+    <a class="pill" href="/kategori/<%= product.category_slug %>"><%= product.category_name %></a>
+    <h1><%= product.name %></h1>
+    <p class="muted"><%= product.short_desc %></p>
+
+    <div class="pdp-price">
+      <strong><%= money(product.price_cents) %></strong>
+      <% if (product.old_price_cents && product.old_price_cents > product.price_cents) { %>
+        <s><%= money(product.old_price_cents) %></s><span class="tag tag-sale static">%<%= disc %> indirim</span>
+      <% } %>
+    </div>
+
+    <p class="stock <%= product.stock <= 0 ? 'out' : product.stock <= 3 ? 'low' : 'ok' %>">
+      <i></i>
+      <% if (product.stock <= 0) { %>Tükendi
+      <% } else if (product.stock <= 3) { %>Son <%= product.stock %> adet kaldı
+      <% } else { %>Stokta var<% } %>
+    </p>
+
+    <% if (product.stock > 0) { %>
+    <form class="buy" action="/sepet/ekle" method="post">
+      <input type="hidden" name="_csrf" value="<%= csrf %>">
+      <input type="hidden" name="product_id" value="<%= product.id %>">
+      <% if (maxQty > 1 && product.kind !== 'account') { %>
+      <label class="field qty">
+        <span>Adet</span>
+        <select name="qty">
+          <% for (let i = 1; i <= maxQty; i++) { %><option value="<%= i %>"><%= i %></option><% } %>
+        </select>
+      </label>
+      <% } else { %><input type="hidden" name="qty" value="1"><% } %>
+      <button class="btn btn-ghost btn-lg" type="submit"><%- icon('cart', 20) %> Sepete ekle</button>
+      <button class="btn btn-primary btn-lg" type="submit" name="buy_now" value="1">Hemen al <%- icon('arrow', 18) %></button>
+    </form>
+    <% } else { %>
+      <p class="notice">Bu ürün şu an tükendi. Benzer ürünlere aşağıdan göz atabilirsin.</p>
+    <% } %>
+
+    <% if (attrs.length) { %>
+    <h2 class="h3">Hesap bilgileri</h2>
+    <dl class="attrs">
+      <% attrs.forEach(([k, v]) => { %><div><dt><%= k %></dt><dd><%= v %></dd></div><% }) %>
+    </dl>
+    <% } %>
+
+    <h2 class="h3">Açıklama</h2>
+    <p class="prose"><%= product.description %></p>
+
+    <% if (howto) { %>
+    <h2 class="h3">Nasıl kullanılır?</h2>
+    <ol class="howto">
+      <% howto.split('\n').filter(Boolean).forEach(line => { %><li><%= line %></li><% }) %>
+    </ol>
+    <% } %>
+  </div>
+</div>
+
+<% if (related.length) { %>
+<section class="wrap section">
+  <header class="section-head"><h2>Bunlara da göz at</h2></header>
+  <div class="pgrid">
+    <% related.forEach(p => { %><%- include('partials/product-card', { p }) %><% }) %>
+  </div>
+</section>
+<% } %>
+
+<%- include('partials/footer') %>
