@@ -119,7 +119,7 @@ Stok sayısı ayrı bir sayaç değil, `codes` tablosundaki `available` kayıtla
 
 - Ödeme simüle edilir (gerçek sağlayıcı yok).
 - Hesap ilanları oyun yayıncılarının kullanım koşullarına aykırı olabilir; sitede alıcıya açıkça belirtilir. Gerçek müşteri için hukuki değerlendirme gerekir.
-- Yerel geliştirmede SQLite dosyası ile test edilmiştir; Turso aynı `@libsql/client` kod yolunu kullanır, ilk canlı dağıtımda giriş ve sipariş akışını bir kez deneyin.
+- Otomatik testler yerel SQLite dosyasıyla çalışır. Canlıdaki Turso bağlantısı ayrıca elle denendi (2026-12-04): katalog, sepet, sipariş oluşturma, stok rezervasyonu, demo ödeme ve kod teslimi çalıştı.
 - Marka adları ve logoları (Valorant, PUBG Mobile, Roblox, Hay Day, Steam) ilgili sahiplerine aittir; site resmî bir iş ortağı değildir (altbilgide belirtilir). Logolar Wikimedia Commons’tan alınmıştır; gerçek müşteriye teslimden önce kullanım uygunluğu kontrol edilmelidir.
 - Resmî oyun fotoğrafları (key art) kullanılmadı; telif nedeniyle yalnızca logolar var. İstenirse ürün bazında kendi görselini ekleyebilirsin.
 
