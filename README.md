@@ -53,7 +53,7 @@ npm start                 # http://localhost:3000
 > **Windows PowerShell'de “running scripts is disabled” hatası alırsan:** `npm` komutu engellenmiştir. Şunlardan biriyle çalıştır: `node server.js` (kurulum sonrası en kolayı), `npm.cmd start` veya bir kez `Set-ExecutionPolicy -Scope CurrentUser RemoteSigned`. Kurulum için de `npm.cmd install` kullanılabilir.
 
 İlk açılışta veritabanı (`data/pinora.db`) oluşturulur ve demo verisi yüklenir.
-Yerel yönetici girişi: `admin@pinora.test` / `admin12345` (yalnızca geliştirme; `ADMIN_PASSWORD` ile değiştirilir).
+Yönetici hesabı `ADMIN_EMAIL` adresiyle açılır (`.env.example`). `ADMIN_PASSWORD` boşsa rastgele bir şifre üretilir ve **yalnızca ilk açılışta** konsola yazılır; kodda ya da depoda sabit şifre yoktur. Kendi şifrenizi `.env` dosyasına yazabilirsiniz.
 
 ```bash
 npm test                  # uçtan uca akış testleri (geçici veritabanı kullanır)

@@ -8,8 +8,11 @@ const path = require('path');
 
 const tmp = path.join(os.tmpdir(), `pinora-test-${Date.now()}.db`);
 process.env.DATABASE_URL = `file:${tmp.replace(/\\/g, '/')}`;
-process.env.ADMIN_EMAIL = 'admin@pinora.test';
-process.env.ADMIN_PASSWORD = 'TestAdmin123';
+// Testte de sabit şifre tutulmaz: her çalıştırmada rastgele üretilir.
+const ADMIN_EMAIL = 'admin@pinora.test';
+const ADMIN_PASSWORD = 'T1' + require('crypto').randomBytes(9).toString('hex');
+process.env.ADMIN_EMAIL = ADMIN_EMAIL;
+process.env.ADMIN_PASSWORD = ADMIN_PASSWORD;
 process.env.SEED_DEMO = 'true';
 process.env.NODE_ENV = 'test';
 
@@ -226,7 +229,7 @@ test('yönetim paneli: erişim kontrolü ve ürün/kategori/kupon CRUD', async (
   assert.equal(guard.location, '/giris');
 
   const a = client();
-  let r = await a.submit('/giris', '/giris', { email: 'admin@pinora.test', password: 'TestAdmin123' });
+  let r = await a.submit('/giris', '/giris', { email: ADMIN_EMAIL, password: ADMIN_PASSWORD });
   assert.equal(r.location, '/yonetim');
   const dash = await a.get('/yonetim');
   assert.equal(dash.status, 200);
@@ -304,9 +307,9 @@ test('yönetim paneli: erişim kontrolü ve ürün/kategori/kupon CRUD', async (
 
 test('yönetim paneli: sipariş işlemleri, mesajlar, kategori düzenleme, görsel doğrulaması, kullanıcı ve e-posta sayfaları', async () => {
   const a = client();
-  let r = await a.submit('/giris', '/giris', { email: 'admin@pinora.test', password: 'TestAdmin123' });
+  let r = await a.submit('/giris', '/giris', { email: ADMIN_EMAIL, password: ADMIN_PASSWORD });
   assert.equal(r.location, '/yonetim');
-  const has = (res, text) => assert.ok(res.text.includes(text), `"${text}" bulunamadı (${res.status})`);
+  const has =(res, text) => assert.ok(res.text.includes(text), `"${text}" bulunamadı (${res.status})`);
 
   // ---- Müşteri bir sipariş oluşturur (bekleyen, havale)
   const cust = client();
@@ -418,5 +421,42 @@ test('yönetim paneli: sipariş işlemleri, mesajlar, kategori düzenleme, görs
   has(await a.get('/yonetim'), 'Toplam ciro');
   for (const path of ['/yonetim/urunler?q=valorant&kategori=' + cat.id, `/yonetim/urunler/${prod.id}/duzenle`, `/yonetim/urunler/${prod.id}/kodlar?durum=sold`, '/yonetim/urunler/yeni', '/yonetim/kategoriler/yeni', `/yonetim/kategoriler/${cat.id}/duzenle`, '/yonetim/kuponlar/yeni', '/yonetim/mesajlar']) {
     assert.equal((await a.get(path)).status, 200, path);
+  }
+});
+
+test('yönetici hesabı: ADMIN_EMAIL için ek yönetici açılır, var olan hesap yükseltilmez, şifre kodda yok', async () => {
+  const { ensureAdmin } = require('../src/seed');
+  const config = require('../src/config');
+  const before = { email: config.adminEmail, pw: config.adminPassword };
+  const second = 'ikinci-yonetici@example.com';
+  const secondPw = 'K9' + require('crypto').randomBytes(9).toString('hex');
+  try {
+    // Yeni e-posta + açık şifre → ikinci yönetici oluşur ve giriş yapabilir
+    config.adminEmail = second;
+    config.adminPassword = secondPw;
+    await ensureAdmin();
+    assert.equal((await db.get('SELECT role FROM users WHERE email = ?', [second])).role, 'admin');
+    const a = client();
+    const r = await a.submit('/giris', '/giris', { email: second, password: secondPw });
+    assert.equal(r.location, '/yonetim');
+    // Tekrar çalıştırmak ikinci kayıt açmaz
+    await ensureAdmin();
+    assert.equal(Number(await db.value('SELECT COUNT(*) FROM users WHERE email = ?', [second])), 1);
+
+    // Başka bir yönetici varken şifre verilmezse yeni hesap açılmaz
+    config.adminEmail = 'sifresiz@example.com';
+    config.adminPassword = '';
+    await ensureAdmin();
+    assert.equal(await db.get('SELECT id FROM users WHERE email = ?', ['sifresiz@example.com']), null);
+
+    // Aynı e-postayla önceden kayıt olmuş sıradan kullanıcı otomatik yönetici yapılmaz
+    await db.run("INSERT INTO users (name, email, password_hash, role) VALUES ('Kayıtlı', 'kayitli@example.com', 'x', 'user')");
+    config.adminEmail = 'kayitli@example.com';
+    config.adminPassword = secondPw;
+    await ensureAdmin();
+    assert.equal((await db.get('SELECT role FROM users WHERE email = ?', ['kayitli@example.com'])).role, 'user');
+  } finally {
+    config.adminEmail = before.email;
+    config.adminPassword = before.pw;
   }
 });

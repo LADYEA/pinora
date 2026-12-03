@@ -108,18 +108,24 @@ function makeCode(slug) {
   return `${g(4)}-${g(4)}-${g(4)}-${g(4)}`;
 }
 
+// ADMIN_EMAIL adresine ait yönetici hesabı yoksa oluşturur. Kodda sabit şifre tutulmaz:
+// ADMIN_PASSWORD verilmediyse rastgele bir şifre üretilip bir kez konsola/günlüğe yazılır.
 async function ensureAdmin() {
-  const existing = await db.get("SELECT id FROM users WHERE role = 'admin' LIMIT 1");
-  if (existing) return;
+  const owner = await db.get('SELECT id, role FROM users WHERE email = ?', [config.adminEmail]);
+  if (owner) {
+    // Bu adresle daha önce herkese açık kayıt olunmuşsa otomatik yükseltme yapılmaz (hesap ele geçirmeyi önler).
+    if (owner.role !== 'admin') console.warn(`UYARI: ${config.adminEmail} yönetici değil; otomatik yükseltilmedi.`);
+    return;
+  }
+  // Başka bir yönetici zaten varsa, şifre açıkça verilmedikçe yeni yönetici açılmaz.
+  const anyAdmin = await db.get("SELECT id FROM users WHERE role = 'admin' LIMIT 1");
+  if (anyAdmin && !config.adminPassword) return;
+
   let pw = config.adminPassword;
   let generated = false;
   if (!pw) {
-    if (config.isProd) {
-      pw = randomChars(14, 'abcdefghjkmnpqrstuvwxyzABCDEFGHJKLMNPQRSTUVWXYZ23456789');
-      generated = true;
-    } else {
-      pw = 'admin12345'; // yalnızca yerel geliştirme (README'de belgelenmiştir)
-    }
+    pw = randomChars(14, 'abcdefghjkmnpqrstuvwxyzABCDEFGHJKLMNPQRSTUVWXYZ23456789');
+    generated = true;
   }
   await db.run('INSERT INTO users (name, email, password_hash, role) VALUES (?,?,?,?)', [
     'Yönetici',

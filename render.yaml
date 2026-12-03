@@ -19,8 +19,8 @@ services:
         sync: false
       - key: DATABASE_AUTH_TOKEN # Turso: turso db tokens create
         sync: false
-      - key: ADMIN_EMAIL
-        value: admin@pinora.test
+      - key: ADMIN_EMAIL         # yönetici e-postası (kişisel veri: depoya yazılmaz)
+        sync: false
       - key: ADMIN_PASSWORD
         sync: false
       - key: SITE_URL
